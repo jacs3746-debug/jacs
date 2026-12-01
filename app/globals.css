@@ -1,5 +1,8 @@
 @import "tailwindcss";
-
+:root {
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+}
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -12,15 +15,51 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  letter-spacing:-0.05rem;
+}
+p, p>span , li  ,.btn-content, .span-content {
+   font-family:'FlowCircular';  
+   /* font-family: open Runde ; */
+   letter-spacing:-0.04rem;
+   /* font-weight: 500 ;  */
+}
+@media screen and (max-width: 640px) {
+  p, p>span , li  ,.btn-content, .span-content {
+    letter-spacing:-0.05rem; 
+  }
+}
+@font-face {
+  font-family: 'FlowCircular';
+  src:url(../public/Helvetica.ttf ); 
+}
+@font-face { 
+  font-family: 'poppins-semi-bold';
+  src:url(../public/Whipsmart\ Bold.ttf); 
+}
+.font-semibold {
+  font-family: 'poppins-semi-bold' !important;
+}
+.font-semibold2 {
+  font-family: 'FlowCircular' !important;
+  font-weight:500;
+}
+@font-face {
+  font-family: 'poppins-bold';
+  src:url(../public/Whipsmart\ Bold.ttf ); 
+}
+@font-face {
+  font-family: 'poppins-bold2';
+  src:url(../public/Geist-SemiBold.ttf  ); 
+}
+.font-bold {
+  font-family: 'poppins-bold' !important;
+}
+.font-bold2 {
+  font-family: 'poppins-bold2' !important;
+}
+.text-sm{
+  font-size: 15px;
 }
