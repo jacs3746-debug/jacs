@@ -19,7 +19,7 @@ const nav: NavItem[] = [
 
 const hasUnread = true; // wire to real messages later
 
-export default function AppShell({ children }: { children: ReactNode }) {
+export default function AppShell({ children }: { children: any }) {
   const pathname = usePathname();
   const isActive = (href: string) => {
     if (href.includes("#")) return false;

@@ -15,6 +15,13 @@ const protection: Record<Kind, string> = {
   apartments: "Insured stay",
 };
 
+export function generateStaticParams() {
+  return listings.map((item) => ({
+    kind: item.kind,
+    id: String(item.id),
+  }));
+}
+
 export default async function ServicePage({ params }: { params: Promise<Params> | Params }) {
   const { kind, id } = await params;
   const meta = kindMeta[kind as Kind];
