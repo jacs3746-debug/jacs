@@ -30,7 +30,7 @@ export default function StoryCard({ item, priority = false }: { item: Listing; p
           </span>
 
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D121B]/90 via-[#0D121B]/50 to-transparent px-3 pb-3 pt-14">
-            <h3 className="line-clamp-2 text-[15px] font-medium leading-tight text-white">{item.title}</h3>
+            <p className="line-clamp-2 text-sm sm:text-[15px] font-medium leading-tight text-white">{item.title}</p>
             <p className="mt-1 flex items-center gap-1 text-[13px] text-white/90">
               <span className="truncate">{priceLabel(item)}</span>
               <span aria-hidden="true">·</span>

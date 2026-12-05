@@ -33,7 +33,7 @@ p, p>span , li  ,.btn-content, .span-content {
 }
 @font-face {
   font-family: 'FlowCircular';
-  src:url(../public/HelveticaNeueRoman.otf); 
+  src:url(../public/Geist-VariableFont_wght.ttf ); 
 }
 @font-face { 
   font-family: 'poppins-semi-bold';
