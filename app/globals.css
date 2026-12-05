@@ -28,12 +28,12 @@ p, p>span , li  ,.btn-content, .span-content {
 }
 @media screen and (max-width: 640px) {
   p, p>span , li  ,.btn-content, .span-content {
-    letter-spacing:-0.05rem; 
+    letter-spacing:-0.04rem; 
   }
 }
 @font-face {
   font-family: 'FlowCircular';
-  src:url(../public/FlowCircular-Regular.ttf  ); 
+  src:url(../public/HelveticaNeueRoman.otf); 
 }
 @font-face { 
   font-family: 'poppins-semi-bold';
