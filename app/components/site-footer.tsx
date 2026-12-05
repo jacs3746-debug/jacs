@@ -122,7 +122,11 @@ function Sticker({ src, tilt, className }: { src: string; tilt: number; classNam
   );
 }
 
-export default function SiteFooter() {
+type SiteFooterProps = {
+  year?: number;
+};
+
+export default function SiteFooter({ year = 2026 }: SiteFooterProps) {
   return (
     <footer className="relative overflow-hidden bg-gradient-to-b from-[#0A56C4] to-[#0A6CF0] text-white antialiased">
       <StickerFilter />
@@ -220,7 +224,7 @@ export default function SiteFooter() {
       {/* navy bar */}
       <div className="bg-[#0D121B]">
         <div className="mx-auto flex max-w-[88rem] flex-col items-center gap-4 px-5 py-5 text-sm text-white/55 sm:flex-row sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} JACS. All rights reserved.</p>
+          <p>&copy; {year} JACS. All rights reserved.</p>
           <div className="flex items-center gap-5">
             <a href="#" className="transition-colors hover:text-white">
               Privacy
