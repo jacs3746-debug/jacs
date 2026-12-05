@@ -89,8 +89,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
       {/* the big rounded panel */}
       <main className="lg:py-1 lg:pl-[216px] lg:pr-1">
-        <div className="lg:min-h-[calc(100dvh-1.5rem)] lg:rounded-[28px] lg:bg-[#F1F6FD]">
-          <div className="mx-auto max-w-[1360px] px-3 pb-28 pt-7 sm:px-8 lg:px-10 lg:pb-14 lg:pt-10">{children}</div>
+        <div className="lg:min-h-[calc(100dvh-1.5rem)] lg:rounded-[28px] lg:bg-[#ffffff]">
+          <div className="mx-auto max-w-[1160px] px-3 pb-28 pt-7 sm:px-8 lg:px-10 lg:pb-14 lg:pt-10">{children}</div>
         </div>
       </main>
 

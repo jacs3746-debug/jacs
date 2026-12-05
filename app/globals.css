@@ -33,7 +33,7 @@ p, p>span , li  ,.btn-content, .span-content {
 }
 @font-face {
   font-family: 'FlowCircular';
-  src:url(../public/Helvetica.ttf ); 
+  src:url(../public/FlowCircular-Regular.ttf  ); 
 }
 @font-face { 
   font-family: 'poppins-semi-bold';
@@ -54,11 +54,19 @@ p, p>span , li  ,.btn-content, .span-content {
   font-family: 'poppins-bold2';
   src:url(../public/Geist-SemiBold.ttf  ); 
 }
+@font-face {
+  font-family: 'helevitica-bold';
+  src:url(../public/Aptos-Display.ttf  ); 
+}
 .font-bold {
   font-family: 'poppins-bold' !important;
 }
 .font-bold2 {
   font-family: 'poppins-bold2' !important;
+}
+.font-bold3{
+  font-family: 'helevitica-bold' !important;
+  letter-spacing: -0.05em;
 }
 .text-sm{
   font-size: 15px;
