@@ -18,6 +18,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
+  font-family:"FlowCircular";
   letter-spacing:-0.05rem;
 }
 p, p>span , li  ,.btn-content, .span-content {
@@ -33,7 +34,7 @@ p, p>span , li  ,.btn-content, .span-content {
 }
 @font-face {
   font-family: 'FlowCircular';
-  src:url(../public/Whipsmart\ Bold.ttf ); 
+  src:url(../public/Outfit-Medium.ttf ); 
 }
 @font-face { 
   font-family: 'poppins-semi-bold';
