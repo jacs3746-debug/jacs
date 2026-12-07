@@ -29,12 +29,12 @@ p, p>span , li  ,.btn-content, .span-content {
 }
 @media screen and (max-width: 640px) {
   p, p>span , li  ,.btn-content, .span-content {
-    letter-spacing:-0.04rem; 
+    letter-spacing:-0.05rem; 
   }
 }
 @font-face {
   font-family: 'FlowCircular';
-  src:url(../public/Outfit-Medium.ttf ); 
+  src:url(../public/Outfit-VariableFont_wght.ttf ); 
 }
 @font-face { 
   font-family: 'poppins-semi-bold';
