@@ -12,7 +12,7 @@ import DiscoverBar, {
   type Field,
   type SearchValue,
 } from "./discover-bar";
-import { MobileSearchCard, MobileSearchPill, MobileSearchSheet, type Step } from "./mobile-search";
+import { MobileSearchPill, MobileSearchSheet, MobileServiceChips } from "./mobile-search";
 import ServiceStickers from "./service-stickers";
 
 /* Desktop: headline and tagline on the left, the service stickers standing behind the top-right edge of
@@ -20,14 +20,17 @@ import ServiceStickers from "./service-stickers";
    away and a compact search pill fades in at the top right and stays there. Click any part of it and the
    full bar grows out of that spot, with the page dimmed behind it. Same search state everywhere.
 
-   Phones: headline, then the stickers behind the stacked sentence card. Once the card scrolls away, a slim
-   pill sticks to the top and opens the same sheet.
+   Phones and tablets: the Airbnb pattern. A "Start your search" pill sticks to the top, service chips sit
+   under it, and the pill opens a full search sheet (see mobile-search.tsx).
 
    Look: flat. No shadows on the bar, corner radius 20 (chips 14), and the lime button keeps its own
    thin shadow. */
 const END = 150; // scroll distance (px) over which the big bar fades out
 const FIXED_TOP = 16; // where the compact pill sits (px from viewport top)
 const FIXED_RIGHT = 36; // px from viewport right (12px frame + 24px)
+
+// phones and tablets start with the search pill, like Airbnb. Set this to true to put the headline above it.
+const MOBILE_HEADLINE = false;
 
 const HEADLINE = "Book trusted security, cars and apartments";
 const SUBLINE = "Verified partner agencies across Nigeria, all in one search.";
@@ -40,15 +43,11 @@ export default function HomeHeader() {
   const pillRef = useRef<HTMLDivElement>(null);
   const stickerRef = useRef<HTMLDivElement>(null);
   const compactRef = useRef<HTMLDivElement>(null);
-  const mCardRef = useRef<HTMLDivElement>(null);
-  const mStickyRef = useRef<HTMLDivElement>(null);
 
   const [search, setSearch] = useState<SearchValue>(emptySearch); // one search, shared by every bar below
   const [collapsed, setCollapsed] = useState(false);
   const [openD, setOpenD] = useState<Field | null>(null); // desktop expanded bar (and the field it opens on)
   const [openM, setOpenM] = useState(false); // phone sheet
-  const [mStep, setMStep] = useState<Step>("service"); // step the phone sheet opens on
-  const [mStuck, setMStuck] = useState(false); // phone card has scrolled away, show the slim pill
   const [heroActive, setHeroActive] = useState(false); // a field of the big bar is open
   const lastField = useRef<Field>("service");
   if (openD) lastField.current = openD;
@@ -101,18 +100,6 @@ export default function HomeHeader() {
     return () => mm.revert();
   }, []);
 
-  /* phones: show the slim pill once the stacked card has scrolled off the top */
-  useEffect(() => {
-    const el = mCardRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => setMStuck(!e.isIntersecting && e.boundingClientRect.top < 0),
-      { threshold: 0 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   /* keep hidden things out of the tab order */
   useEffect(() => {
     pillRef.current?.toggleAttribute("inert", collapsed);
@@ -121,10 +108,6 @@ export default function HomeHeader() {
   useEffect(() => {
     compactRef.current?.toggleAttribute("inert", !showCompact);
   }, [showCompact]);
-  useEffect(() => {
-    mStickyRef.current?.toggleAttribute("inert", !mStuck);
-  }, [mStuck]);
-
   useEffect(() => {
     if (openD === null && !openM) return;
     const onKey = (e: KeyboardEvent) => {
@@ -140,11 +123,6 @@ export default function HomeHeader() {
   const closeAll = () => {
     setOpenD(null);
     setOpenM(false);
-  };
-
-  const openSheet = (step: Step) => {
-    setMStep(step);
-    setOpenM(true);
   };
 
   // compact pill: navy. Picked parts are white, unset parts are faded.
@@ -167,36 +145,26 @@ export default function HomeHeader() {
         />
       ) : null}
 
-      {/* ---------- phones ---------- */}
-      <header className="lg:hidden">
-        <h1 className="text-balance text-[32px] font-bold leading-[1.03] tracking-[-0.05em]">
-          {HEADLINE}
-          <span className="text-[#0A6CF0]">.</span>
-        </h1>
-        <p className="mt-3 max-w-[22rem] text-[15px] leading-relaxed text-[#0D121B]/65">{SUBLINE}</p>
+      {/* ---------- phones and tablets ---------- */}
+      {MOBILE_HEADLINE ? (
+        <header className="pb-3 lg:hidden">
+          <h1 className="text-balance text-[30px] font-bold leading-[1.05] tracking-[-0.05em]">
+            {HEADLINE}
+            <span className="text-[#0A6CF0]">.</span>
+          </h1>
+          <p className="mt-2 text-[15px] leading-relaxed text-[#0D121B]/65">{SUBLINE}</p>
+        </header>
+      ) : null}
 
-        {/* stickers stand behind the top edge of the card */}
-        <div className="pointer-events-none relative z-0 -mb-3 ml-auto mr-1 mt-1 h-[84px] w-[190px]">
-          <ServiceStickers service={search.service} />
-        </div>
-      </header>
-
-      <div ref={mCardRef} className="relative z-10 pb-5 lg:hidden">
-        <MobileSearchCard value={search} onChange={setSearch} onOpen={openSheet} />
+      <div className="sticky top-0 z-30 -mx-3 bg-[#F1F6FD]/95 px-3 pb-2 pt-2 backdrop-blur sm:-mx-8 sm:px-8 lg:hidden">
+        <MobileSearchPill value={search} onOpen={() => setOpenM(true)} />
       </div>
 
-      {/* zero-height sticky anchor: the slim pill hangs from it once the card is gone */}
-      <div ref={mStickyRef} className="sticky top-0 z-30 h-0 lg:hidden">
-        <div
-          className={`absolute inset-x-0 top-0 pt-2 transition-[opacity,transform] duration-200 ${ease} ${
-            mStuck ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
-          }`}
-        >
-          <MobileSearchPill value={search} onOpen={() => openSheet("service")} />
-        </div>
+      <div className="pb-5 pt-1 lg:hidden">
+        <MobileServiceChips value={search.service} onChange={(service) => setSearch({ ...search, service })} />
       </div>
 
-      <MobileSearchSheet open={openM} onClose={() => setOpenM(false)} value={search} onChange={setSearch} step={mStep} />
+      <MobileSearchSheet open={openM} onClose={() => setOpenM(false)} value={search} onChange={setSearch} />
 
       {/* ---------- desktop: the big bar, in the page ---------- */}
       <div className="relative z-30 hidden lg:block lg:pb-6 lg:pt-2">

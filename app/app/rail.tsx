@@ -52,7 +52,7 @@ export default function Rail({ title, items }: { title: string; hint?: string; i
   return (
     <section aria-label={title}>
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 className="text-lg font-bold tracking-[-0.03em] sm:text-xl">{title}</h2>
+        <h2 className="text-lg font-medium tracking-[-0.03em] sm:text-xl">{title}</h2>
         <div className="hidden gap-2 sm:flex">
           <button type="button" onClick={() => scroll(-1)} disabled={!canPrev} aria-label={`Scroll ${title} left`} className={arrow}>
             <ChevronLeft className="size-5" strokeWidth={2} aria-hidden="true" />

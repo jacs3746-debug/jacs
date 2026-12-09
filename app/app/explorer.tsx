@@ -90,7 +90,7 @@ export default function Explorer({ items, kind, title = "All listings" }: { item
   return (
     <section id="explore" aria-label={title} className="scroll-mt-24">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-lg font-bold tracking-[-0.03em]">{title}</h2>
+        <h2 className="text-lg font-medium font-[600] tracking-[-0.03em]">{title}</h2>
         <p className="text-xs text-[#0D121B]/60">{shown.length} found</p>
       </div>
 
