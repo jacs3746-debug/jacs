@@ -53,9 +53,9 @@ function StepCard({
 
         {/* step label on the bottom edge, one colour per card */}
         <span
-          className={`absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border-[3px] px-4 py-1.5 text-sm font-semibold ${pill}`}
+          className={`absolute -bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border-[3px] px-4 py-1.5 text-sm ${pill}`}
         >
-          <span className="font-medium opacity-60">{n}</span>
+          <span className="opacity-60">{n}</span>
           {label}
         </span>
       </div>

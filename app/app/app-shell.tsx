@@ -3,18 +3,62 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { CalendarCheck, CarFront, House, Mail, ShieldHalf, UserRound, Warehouse, type LucideIcon } from "lucide-react";
+import { CarFront, House, Mail, ShieldHalf, UserRound, Warehouse } from "lucide-react";
+// your custom icons live next to this file. Change the file name if yours is different.
+import { CalendarDayIcon } from "./booking";
+import { BuildingIcon } from "./building";
+import { HomeIcon } from "./home";
+import { CarIcon } from "./car";
+import { LockIcon } from "./lock";
 
-type NavItem = { label: string; href: string; icon: LucideIcon; badge?: number; desktopOnly?: boolean };
+/**
+ * Each item draws its own icon for the phone bar: `icon(active)`.
+ * To use another of your icons, swap the one line. Pattern (the custom icons animate on hover, and the
+ * class "ki-on" plays them from code, so the active tab plays its icon):
+ *
+ *    icon: (a) => <SomeIcon size={26} hue={255} className={a ? "ki-on" : ""} />
+ *
+ * Home, Bouncers, Cars and Apartments still use the old line icons until their files are wired in below.
+ */
+type NavItem = {
+  label: string;
+  href: string;
+  icon: (active: boolean) => ReactNode;
+  badge?: number;
+  desktopOnly?: boolean;
+};
+
+const line = (active: boolean) => (active ? 2.2 : 1.8);
 
 /** Text links on desktop. Icons are only used by the phone bar. */
 const nav: NavItem[] = [
-  // { label: "Search", href: "/app#search", icon: House, desktopOnly: true },
-  { label: "Home", href: "/app", icon: House },
-  { label: "Bouncers", href: "/app/bouncers", icon: ShieldHalf },
-  { label: "Cars", href: "/app/cars", icon: CarFront },
-  { label: "Apartments", href: "/app/apartments", icon: Warehouse },
-  { label: "Bookings", href: "/app/bookings", icon: CalendarCheck, badge: 2 },
+  // { label: "Search", href: "/app#search", icon: () => <House className="size-[22px]" />, desktopOnly: true },
+  { 
+    label: "Home", 
+    href: "/app", 
+    icon: (a) => <HomeIcon size={20} hue={255} className={a ? "ki-on" : ""}  /> 
+  },
+  { 
+    label: "Bouncers", 
+    href: "/app/bouncers", 
+    icon: (a) => <LockIcon className={`size-[20] ${a ? "ki-on" : ""}`} hue={255} /> 
+  },
+  { 
+    label: "Cars", 
+    href: "/app/cars", 
+    icon: (a) => <CarIcon className={`size-[20] ${a ? "ki-on" : ""}`} hue={255} /> 
+  },
+  { 
+    label: "Apartments", 
+    href: "/app/apartments", 
+    icon: (a) => <BuildingIcon className={`size-[20px] ${a ? "ki-on" : ""}`} hue={255} /> 
+  },
+  {
+    label: "Bookings",
+    href: "/app/bookings",
+    icon: (a) => <CalendarDayIcon size={20} hue={255} className={a ? "ki-on" : ""} />,
+    badge: 2,
+  },
 ];
 
 const hasUnread = true; // wire to real messages later
@@ -90,28 +134,50 @@ export default function AppShell({ children }: { children: any }) {
       {/* the big rounded panel */}
       <main className="lg:py-1 lg:pl-[216px] lg:pr-1">
         <div className="lg:min-h-[calc(100dvh-1.5rem)] lg:rounded-[28px] lg:bg-[#ffffff]">
-          <div className="mx-auto max-w-[1160px] px-3 pb-28 pt-7 sm:px-8 lg:px-10 lg:pb-14 lg:pt-10">{children}</div>
+          <div className="mx-auto max-w-[1160px] px-3 pb-24 pt-7 sm:px-8 lg:px-10 lg:pb-14 lg:pt-10">{children}</div>
         </div>
       </main>
 
-      {/* phone bottom nav */}
-      <nav aria-label="Main" className="fixed inset-x-3 bottom-3 z-30 flex justify-around rounded-2xl bg-[#0A6CF0] p-1 text-white lg:hidden">
-        {nav
-          .filter((i) => !i.desktopOnly)
-          .map(({ label, href, icon: Icon }) => {
-            const active = isActive(href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={`flex flex-1 flex-col items-center gap-0.5 rounded-xl py-1.5 text-[11px] font-medium ${active ? "bg-white/20" : "text-white/80"}`}
-              >
-                <Icon className="size-[20px]" strokeWidth={1.9} aria-hidden="true" />
-                {label}
-              </Link>
-            );
-          })}
+      {/* phone bottom nav: white, attached to the bottom edge, one thin line on top, no shadow */}
+      <nav
+        aria-label="Main"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-[#0D121B]/10 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
+      >
+        <ul className="mx-auto flex max-w-lg">
+          {nav
+            .filter((i) => !i.desktopOnly)
+            .map(({ label, href, icon, badge }) => {
+              const active = isActive(href);
+              return (
+                <li key={href} className="flex-1">
+                  <Link
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative flex h-[3.75rem] flex-col items-center justify-center gap-0.5 text-[11px] outline-none transition-colors focus-visible:bg-[#F1F6FD] ${
+                      active ? "font-semibold text-[#0D121B]" : "font-medium text-[#0D121B]/50"
+                    }`}
+                  >
+                    {/* the active tab gets a small blue tab on the top line */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-1/2 top-[-1px] h-[3px] w-8 -translate-x-1/2 rounded-b-full bg-[#0A6CF0] transition-opacity duration-200 ${
+                        active ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                    <span className="relative grid h-7 place-items-center">
+                      {icon(active)}
+                      {badge ? (
+                        <span className="absolute -right-2.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-[#C8F54A] px-1 text-[10px] font-semibold leading-4 text-[#0D121B] ring-2 ring-white">
+                          {badge}
+                        </span>
+                      ) : null}
+                    </span>
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+        </ul>
       </nav>
     </div>
   );

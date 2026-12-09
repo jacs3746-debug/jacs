@@ -244,7 +244,7 @@ export default function DualOnboarding() {
               >
                 {/* small tag */}
                 <div
-                  className={`inline-flex w-fit items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3.5 text-sm font-semibold ${
+                  className={`inline-flex w-fit items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3.5 text-sm font-medium ${
                     dark ? "bg-white/10" : "bg-[#0D121B]/[0.06]"
                   }`}
                 >

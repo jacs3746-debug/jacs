@@ -33,7 +33,7 @@ import {
 
 export type Step = "service" | "city" | "q";
 
-const word = "text-[15px] font-medium tracking-[-0.02em] text-[#0D121B]";
+const word = "text-[15px] font-medium tracking-[-0.01em] text-white";
 
 // the lime button, same recipe everywhere
 const lime =
@@ -41,7 +41,7 @@ const lime =
   "shadow-[0_1px_3px_rgba(13,18,27,0.25),inset_0_1px_0_rgba(255,255,255,0.55),inset_0_0_0_1px_rgba(13,18,27,0.12)] " +
   "hover:bg-[#D6FA6E] focus-visible:outline-[#0D121B]";
 const limeBase =
-  "inline-flex h-12 items-center justify-center gap-2.5 rounded-[14px] px-6 text-[15px] font-bold outline-none transition-[transform,background-color] duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-[14px] px-5 text-[15px] font-semibold outline-none transition-[transform,background-color] duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ";
 
 function hrefFor(v: SearchValue) {
   const p = new URLSearchParams();
@@ -73,7 +73,7 @@ export function MobileSearchCard({
         type="button"
         onClick={() => onOpen(step)}
         aria-label={`${step === "service" ? "Service" : "State"}: ${text}. Change`}
-        className="flex h-12 min-w-0 items-center gap-2.5 rounded-[14px] bg-white px-3.5 text-left text-[15px] outline-none transition-transform duration-150 focus-visible:ring-2 focus-visible:ring-[#0A6CF0] active:scale-[0.99]"
+        className="flex h-11 min-w-0 items-center gap-2.5 rounded-[14px] bg-white px-3.5 text-left text-[15px] outline-none transition-transform duration-150 focus-visible:ring-2 focus-visible:ring-[#C8F54A] active:scale-[0.99]"
       >
         {dot ? <span aria-hidden="true" className={`size-2.5 shrink-0 rounded-full ${dot}`} /> : null}
         <span className={`min-w-0 flex-1 truncate ${set ? "font-semibold text-[#0D121B]" : "font-medium text-[#0D121B]/50"}`}>
@@ -90,14 +90,14 @@ export function MobileSearchCard({
         e.preventDefault();
         router.push(hrefFor(value));
       }}
-      className="space-y-2 rounded-[20px] bg-[#E6EEFB] p-2.5"
+      className="space-y-2 rounded-[20px] bg-[#0A6CF0] bg-[image:linear-gradient(rgba(255,255,255,0.16),rgba(255,255,255,0)_60%,rgba(0,0,0,0.06))] p-2 shadow-[0_1px_3px_rgba(6,40,110,0.3),inset_0_1px_0_rgba(255,255,255,0.3),inset_0_0_0_1px_rgba(255,255,255,0.18)]"
     >
       {row("I need", "service", serviceText(value), !!value.service, value.service ? dotFor(value.service) : undefined)}
       {row("in", "city", stateText(value), !!value.city)}
 
       <div className="grid grid-cols-[3.75rem_minmax(0,1fr)] items-center gap-2">
         <span className={word}>called</span>
-        <label className="flex h-12 min-w-0 items-center gap-2.5 rounded-[14px] bg-white px-3.5 focus-within:ring-2 focus-within:ring-[#0A6CF0]">
+        <label className="flex h-11 min-w-0 items-center gap-2.5 rounded-[14px] bg-white px-3.5 focus-within:ring-2 focus-within:ring-[#C8F54A]">
           <Search aria-hidden="true" className="size-4 shrink-0 text-[#0D121B]/40" />
           <span className="sr-only">Name or partner</span>
           <input
@@ -113,7 +113,7 @@ export function MobileSearchCard({
               type="button"
               aria-label="Clear name"
               onClick={() => onChange({ ...value, q: "" })}
-              className="grid size-6 shrink-0 place-items-center rounded-md bg-[#0D121B]/10 text-[#0D121B]/70 outline-none focus-visible:ring-2 focus-visible:ring-[#0A6CF0]"
+              className="grid size-6 shrink-0 place-items-center rounded-md bg-[#0D121B]/10 text-[#0D121B]/70 outline-none focus-visible:ring-2 focus-visible:ring-[#C8F54A]"
             >
               <X className="size-3.5" strokeWidth={2.6} aria-hidden="true" />
             </button>

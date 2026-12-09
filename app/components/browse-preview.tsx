@@ -266,7 +266,7 @@ export default function BrowsePreview() {
           </h2>
           <div>
             <p className="text-pretty text-[15px] text-white/70 md:text-lg">
-              <span className="font-semibold text-white">Transparency first.</span> See photos,
+              <span className="text-white">Transparency first.</span> See photos,
               specs, pricing and availability before you sign up.
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row">

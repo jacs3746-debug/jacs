@@ -173,13 +173,11 @@ export default function HomeHeader() {
           {HEADLINE}
           <span className="text-[#0A6CF0]">.</span>
         </h1>
+        <p className="mt-3 max-w-[22rem] text-[15px] leading-relaxed text-[#0D121B]/65">{SUBLINE}</p>
 
-        {/* tagline on the left, stickers standing behind the top edge of the card */}
-        <div className="mt-3 flex items-end justify-between gap-3">
-          <p className="max-w-[10.5rem] pb-4 text-[13.5px] leading-snug text-[#0D121B]/60">{SUBLINE}</p>
-          <div className="pointer-events-none relative z-0 -mb-3 mr-1 h-[84px] w-[190px] shrink-0">
-            <ServiceStickers service={search.service} />
-          </div>
+        {/* stickers stand behind the top edge of the card */}
+        <div className="pointer-events-none relative z-0 -mb-3 ml-auto mr-1 mt-1 h-[84px] w-[190px]">
+          <ServiceStickers service={search.service} />
         </div>
       </header>
 

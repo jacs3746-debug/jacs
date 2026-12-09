@@ -76,7 +76,7 @@ const headline =
 function Pill({ children, className = "" }: { children: string; className?: string }) {
   return (
     <span
-      className={`inline-flex w-fit rounded-full px-3.5 py-2 text-sm font-semibold leading-none ${className}`}
+      className={`inline-flex w-fit rounded-full px-3.5 py-2 text-sm font-medium leading-none ${className}`}
     >
       {children}
     </span>
@@ -143,7 +143,7 @@ function PersonnelCard() {
       className={`${card} grid gap-6 bg-[#161F2F] text-white ring-1 ring-inset ring-white/10 sm:grid-cols-[1fr_15rem] lg:col-span-7`}
     >
       <div className="relative z-10 flex flex-col">
-        <Pill className="bg-[#C8F54A] text-[#0D121B]">100% screened</Pill>
+        <Pill className="bg-[#C8F54A]  text-[#0D121B]">100% screened</Pill>
         <h3 className={`mt-5 ${headline}`}>
           Screened bouncers
           <span className="block text-white/45">and drivers.</span>
@@ -331,13 +331,13 @@ function EscrowCard() {
             <li
               key={s}
               data-step
-              className={`flex items-center gap-3 rounded-2xl px-3.5 py-3 text-[17px] font-semibold ${
+              className={`flex items-center gap-3 rounded-2xl px-3.5 py-3 text-[17px] font-medium ${
                 i === 0 ? "bg-[#0D121B] text-[#C8F54A]" : "bg-white text-[#0D121B]/60"
               }`}
             >
               <span
                 data-num
-                className={`grid size-7 shrink-0 place-items-center rounded-full text-sm font-bold ${
+                className={`grid size-7 shrink-0 place-items-center rounded-full text-sm font-medium ${
                   i === 0 ? "bg-[#C8F54A] text-[#0D121B]" : "bg-[#0D121B]/10 text-[#0D121B]/60"
                 }`}
               >
@@ -370,7 +370,7 @@ function EscrowCard() {
           </div>
           <div className="mt-5 flex items-end justify-between border-t border-dashed border-[#0D121B]/20 pt-4">
             <span className="text-sm font-semibold text-[#0D121B]/45">Total</span>
-            <span className="text-2xl font-bold leading-none tracking-[-0.04em]">₦85,000</span>
+            <span className="text-2xl font-medium leading-none tracking-[-0.04em]">₦85,000</span>
           </div>
         </div>
       </div>

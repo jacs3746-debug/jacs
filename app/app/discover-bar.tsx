@@ -12,18 +12,8 @@ import {
   type MutableRefObject,
   type CSSProperties,
 } from "react";
-import {
-  ArrowRight,
-  Building2,
-  Car,
-  Check,
-  ChevronDown,
-  LayoutGrid,
-  Search,
-  ShieldCheck,
-  X,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Search, X } from "lucide-react";
+import Image from "next/image";
 import { kindMeta, type Kind } from "./listings";
 
 /* ------------------------------------------------------------------ */
@@ -126,58 +116,47 @@ function navKeys(e: ReactKeyboardEvent<HTMLElement>) {
 /* ------------------------------------------------------------------ */
 
 type Theme = {
-  Icon: LucideIcon;
   title: string;
-  blurb: string;
-  bg: string; // flat colour, no gradients
+  bg: string; // flat colour
   text: string;
-  sub: string;
   badge: string; // the little "selected" tick
-  tile: string; // the icon square
+  imgs: { src: string; w: string }[]; // small picture, bottom right (swap the src for your own)
 };
 
 export type ThemeKey = "guard" | "car" | "home";
 
 const themes: Record<ThemeKey | "all", Theme> = {
   all: {
-    Icon: LayoutGrid,
     title: "All services",
-    blurb: "Security, rides and stays",
     bg: "bg-[#E6EEFB]",
     text: "text-[#0D121B]",
-    sub: "text-[#0D121B]/65",
     badge: "bg-[#0D121B] text-white",
-    tile: "bg-[#0D121B]/10",
+    imgs: [
+      { src: "/vector-bouncer.png", w: "w-7" },
+      { src: "/car5.png", w: "w-10" },
+      { src: "/vector-house.png", w: "w-9" },
+    ],
   },
   guard: {
-    Icon: ShieldCheck,
     title: "Bouncers & Security",
-    blurb: "Events, homes and more",
     bg: "bg-[#0D121B]",
     text: "text-white",
-    sub: "text-white/65",
     badge: "bg-white text-[#0D121B]",
-    tile: "bg-white/15",
+    imgs: [{ src: "/vector-bouncer.png", w: "w-10" }],
   },
   car: {
-    Icon: Car,
     title: "Car Rentals",
-    blurb: "Cars from verified partners",
     bg: "bg-[#0A6CF0]",
     text: "text-white",
-    sub: "text-white/80",
     badge: "bg-white text-[#0A6CF0]",
-    tile: "bg-white/20",
+    imgs: [{ src: "/car5.png", w: "w-[5.5rem]" }],
   },
   home: {
-    Icon: Building2,
     title: "Apartment Rentals",
-    blurb: "Places that fit your plans",
     bg: "bg-[#C8F54A]",
     text: "text-[#0D121B]",
-    sub: "text-[#0D121B]/65",
     badge: "bg-[#0D121B] text-white",
-    tile: "bg-[#0D121B]/10",
+    imgs: [{ src: "/vector-house.png", w: "w-14" }],
   },
 };
 
@@ -230,7 +209,6 @@ export function ServicePanel({
       <div className="grid grid-cols-2 gap-2">
         {cards.map(({ value, t }) => {
           const sel = current === value;
-          const Icon = t.Icon;
           return (
             <button
               key={value || "all"}
@@ -240,15 +218,25 @@ export function ServicePanel({
               aria-label={t.title}
               data-nav
               onClick={() => onPick(value)}
-              className={`relative flex min-h-[6.75rem] flex-col rounded-[14px] p-3 text-left outline-none transition-[transform,filter] duration-200 hover:brightness-[1.05] focus-visible:ring-2 focus-visible:ring-[#0A6CF0] focus-visible:ring-offset-2 active:scale-[0.985] ${t.bg} ${t.text} ${
+              className={`relative flex h-[6.5rem] flex-col items-start rounded-[14px] p-3.5 text-left outline-none transition-[transform,filter] duration-200 hover:brightness-[1.05] focus-visible:ring-2 focus-visible:ring-[#0A6CF0] focus-visible:ring-offset-2 active:scale-[0.985] ${t.bg} ${t.text} ${
                 sel ? "ring-2 ring-[#0A6CF0] ring-offset-2" : ""
               }`}
             >
-              <Icon className="size-5" strokeWidth={2} aria-hidden="true" />
-              <span className="mt-2.5 block  font-semibold2 text-[13px] uppercase leading-[1.15] tracking-[0.01em]">{t.title}</span>
-              <span className={`mt-2 block text-xs font-semibold2  leading-snug ${t.sub}`}>{t.blurb}</span>
+              <span className="block max-w-[88%] text-[16px] font-medium uppercase leading-[1.1] tracking-[0.005em]">{t.title}</span>
+
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-2.5 right-3 flex h-11 items-end justify-end -space-x-1"
+              >
+                {t.imgs.map((i) => (
+                  <span key={i.src} className={`relative block h-full ${i.w}`}>
+                    <Image src={i.src} alt="" fill sizes="96px" className="select-none object-contain object-right-bottom" />
+                  </span>
+                ))}
+              </span>
+
               {sel ? (
-                <span className={`absolute right-2.5 top-2.5 grid size-5 place-items-center rounded-full ${t.badge}`}>
+                <span className={`absolute bottom-3 left-3.5 grid size-5 place-items-center rounded-full ${t.badge}`}>
                   <Check className="size-3" strokeWidth={3} aria-hidden="true" />
                 </span>
               ) : null}
@@ -316,11 +304,11 @@ export function StatePanel({
         aria-selected={sel}
         data-nav
         onClick={() => onPick(value)}
-        className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#0A6CF0] ${
+        className={`flex w-full items-center gap-3 rounded-xl px-3 py-1.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#0A6CF0] ${
           sel ? "bg-[#0D121B] text-white" : "text-[#0D121B] hover:bg-[#F1F6FD]"
         }`}
       >
-        <span className="flex-1 text-[15px] font-semibold">{label}</span>
+        <span className="flex-1 text-[14px] font-medium">{label}</span>
         <span className={`text-xs ${sel ? "text-white/60" : "text-[#0D121B]/45"}`}>{zone}</span>
         {sel ? <Check className="size-4 shrink-0 text-[#C8F54A]" strokeWidth={2.8} aria-hidden="true" /> : null}
       </button>
@@ -329,7 +317,7 @@ export function StatePanel({
 
   return (
     <div ref={box} onKeyDown={navKeys}>
-      <label className="flex h-11 items-center gap-2.5 rounded-[14px] bg-[#F1F6FD] px-4 focus-within:ring-2 focus-within:ring-[#0A6CF0]">
+      <label className="flex h-10 items-center gap-2.5 rounded-[14px] bg-[#F1F6FD] px-3.5 focus-within:ring-2 focus-within:ring-[#0A6CF0]">
         <Search className="size-4 shrink-0 text-[#0D121B]/50" aria-hidden="true" />
         <span className="sr-only">Search states</span>
         <input
@@ -339,13 +327,13 @@ export function StatePanel({
           onChange={(e) => setText(e.target.value)}
           placeholder="Search all 36 states + FCT"
           autoComplete="off"
-          className="w-full bg-transparent text-[15px] font-semibold text-[#0D121B] outline-none placeholder:font-semibold placeholder:text-[#0D121B]/45"
+          className="w-full bg-transparent text-[15px] font-medium text-[#0D121B] outline-none placeholder:font-medium placeholder:text-[#0D121B]/45"
         />
       </label>
 
       {!t ? (
         <div className="mt-3 px-1">
-          <p className="mb-2 text-xs font-bold text-[#0D121B]/55">Popular</p>
+          <p className="mb-2 text-xs font-medium text-[#0D121B]/55">Popular</p>
           <div className="flex flex-wrap gap-1.5">
             {popular.map((p) => {
               const s = states.find((x) => x.value === p)!;
@@ -357,7 +345,7 @@ export function StatePanel({
                   data-nav
                   aria-pressed={on}
                   onClick={() => onPick(p)}
-                  className={`h-8 rounded-[10px] px-3.5 text-[13px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#0A6CF0] ${
+                  className={`h-8 rounded-[10px] px-3.5 text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#0A6CF0] ${
                     on ? "bg-[#C8F54A] text-[#0D121B]" : "bg-[#F1F6FD] text-[#0D121B] hover:bg-[#E3EDFB]"
                   }`}
                 >
@@ -373,7 +361,7 @@ export function StatePanel({
         {!t ? row("", "Any state", "All of Nigeria") : null}
         {groups.map((g) => (
           <div key={g.letter}>
-            <p aria-hidden="true" className="sticky top-0 z-10 bg-white px-3 pb-1 pt-2 text-xs font-bold text-[#0A6CF0]">
+            <p aria-hidden="true" className="sticky top-0 z-10 bg-white px-3 pb-1 pt-2 text-xs font-medium text-[#0A6CF0]">
               {g.letter}
             </p>
             {g.items.map((s) => row(s.value, s.label, s.zone))}
@@ -393,14 +381,19 @@ export function StatePanel({
 /* the search bar: a sentence you fill in                              */
 /* ------------------------------------------------------------------ */
 
-const fieldText = "text-[16px] tracking-[-0.02em] xl:text-[18px]";
-const chipBase = `relative inline-flex h-12 min-w-0 items-center gap-2 rounded-[14px] px-4 outline-none transition-[background-color,box-shadow] duration-200 ${ease} focus-visible:ring-2 focus-visible:ring-[#0A6CF0]`;
-const chipOn = "bg-white ring-2 ring-[#0A6CF0]";
+const fieldText = "text-[15px] tracking-[-0.01em]";
+const chipBase = `relative inline-flex h-10 min-w-0 items-center gap-2 rounded-[14px] px-3.5 outline-none transition-[background-color,box-shadow] duration-200 ${ease} focus-visible:ring-2 focus-visible:ring-[#C8F54A]`;
+const chipOn = "bg-white ring-2 ring-[#C8F54A]";
 const chipOff = "bg-white hover:bg-[#F7FAFF]";
+
+// the bar: brand blue with the same thin shadow recipe as the buttons
+const barSkin =
+  "bg-[#0A6CF0] bg-[image:linear-gradient(rgba(255,255,255,0.16),rgba(255,255,255,0)_60%,rgba(0,0,0,0.06))] " +
+  "shadow-[0_1px_3px_rgba(6,40,110,0.3),inset_0_1px_0_rgba(255,255,255,0.3),inset_0_0_0_1px_rgba(255,255,255,0.18)]";
 
 /**
  * Sentence-style search: "I need [service] in [state] called [name]  (Find it)".
- *  - flat bar, no shadow: the tint does the work. Each blank is a white chip, the active one gets a blue ring
+ *  - brand-blue bar with the thin button shadow. Each blank is a white 40px chip, the active one gets a lime ring
  *  - the bar fills whatever width its parent gives it; the name field stretches to take the slack
  *  - picking a service opens State, picking a state jumps to the name
  *  - the button reads "Show all" until something is filled in, then "Find it"
@@ -511,7 +504,7 @@ export default function DiscoverBar({
   const pw = Math.min(which === "service" ? 352 : 416, pos.fw);
   const px = Math.max(0, Math.min(pos[which], pos.fw - pw));
 
-  const word = `${fieldText} shrink-0 font-medium text-[#0D121B]`;
+  const word = `${fieldText} shrink-0 font-medium text-white`;
 
   const chip = (
     name: "service" | "city",
@@ -543,7 +536,7 @@ export default function DiscoverBar({
           }
         }}
         className={`${chipBase} ${width} shrink-0 text-left ${fieldText} ${on ? chipOn : chipOff} ${
-          isSet ? "font-semibold text-[#0D121B]" : "font-medium text-[#0D121B]/50"
+          isSet ? "font-medium text-[#0D121B]" : "font-medium text-[#0D121B]/50"
         }`}
       >
         {dot ? <span aria-hidden="true" className={`jacs-pop size-2.5 shrink-0 rounded-full ${dot}`} /> : null}
@@ -577,7 +570,7 @@ export default function DiscoverBar({
             }, 0);
           }
         }}
-        className="relative flex w-full flex-wrap items-center gap-x-2 gap-y-2 rounded-[20px] bg-[#E6EEFB] p-2 pl-5 xl:gap-x-3 xl:pl-6"
+        className={`relative flex w-full flex-wrap items-center gap-x-2.5 gap-y-2 rounded-[20px] p-2 pl-4 xl:pl-5 ${barSkin}`}
       >
         <span className={word}>I need</span>
         {chip(
@@ -585,11 +578,11 @@ export default function DiscoverBar({
           "Service",
           serviceText(v),
           !!v.service,
-          "min-w-[10.5rem] max-w-[17rem] xl:min-w-[12rem]",
+          "min-w-[10rem] max-w-[16rem]",
           v.service ? dotFor(v.service) : undefined,
         )}
         <span className={word}>in</span>
-        {chip("city", "State", stateText(v), !!v.city, "min-w-[9rem] max-w-[14rem] xl:min-w-[10.5rem]")}
+        {chip("city", "State", stateText(v), !!v.city, "min-w-[8.5rem] max-w-[13rem]")}
         <span className={word}>called</span>
 
         <label
@@ -611,7 +604,7 @@ export default function DiscoverBar({
             onBlur={() => setQFocused(false)}
             placeholder="Name or partner"
             autoComplete="off"
-            className={`min-w-0 flex-1 bg-transparent font-semibold text-[#0D121B] outline-none placeholder:font-medium placeholder:text-[#0D121B]/50 ${fieldText}`}
+            className={`min-w-0 flex-1 bg-transparent font-medium text-[#0D121B] outline-none placeholder:font-medium placeholder:text-[#0D121B]/50 ${fieldText}`}
           />
           {v.q ? (
             <button
@@ -632,7 +625,7 @@ export default function DiscoverBar({
         <button
           type="submit"
           className={
-            "group/go inline-flex h-12 shrink-0 items-center gap-3 rounded-[14px] pl-5 pr-1.5 text-[15px] font-bold outline-none transition-[transform,background-color] duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " +
+            "group/go inline-flex h-10 shrink-0 items-center gap-2 rounded-[14px] px-4 text-[15px] font-medium outline-none transition-[transform,background-color] duration-200 active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 " +
             "bg-[#C8F54A] text-[#0D121B] bg-[image:linear-gradient(rgba(255,255,255,0.28),rgba(255,255,255,0)_60%,rgba(0,0,0,0.04))] " +
             "shadow-[0_1px_3px_rgba(13,18,27,0.25),inset_0_1px_0_rgba(255,255,255,0.55),inset_0_0_0_1px_rgba(13,18,27,0.12)] " +
             "hover:bg-[#D6FA6E] focus-visible:outline-[#0D121B]"
@@ -641,19 +634,17 @@ export default function DiscoverBar({
           <span key={hasAny ? "go" : "all"} className="jacs-pop">
             {hasAny ? "Find it" : "Show all"}
           </span>
-          <span className="grid size-9 place-items-center overflow-hidden rounded-[10px] bg-white">
-            <ArrowRight
-              className="size-[18px] transition-transform duration-300 group-hover/go:translate-x-0.5"
-              strokeWidth={2.4}
-              aria-hidden="true"
-            />
-          </span>
+          <ArrowRight
+            className="size-4 transition-transform duration-300 group-hover/go:translate-x-0.5"
+            strokeWidth={2.4}
+            aria-hidden="true"
+          />
         </button>
 
-        {/* the one dropdown: glides under the active chip, content cross-fades. Flat, hairline border only */}
+        {/* the one dropdown: glides under the active chip, content cross-fades. thin shadow like the buttons */}
         {pres.mounted ? (
           <div
-            className={`absolute left-[var(--pl)] top-full z-50 mt-2 w-[var(--pw)] rounded-[20px] bg-white p-3 ring-1 ring-[#0D121B]/10 transition-[opacity,transform,left,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            className={`absolute left-[var(--pl)] top-full z-50 mt-2 w-[var(--pw)] rounded-[20px] bg-white p-3 shadow-[0_1px_3px_rgba(13,18,27,0.2),0_0_0_1px_rgba(13,18,27,0.08)] transition-[opacity,transform,left,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
               pres.shown ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
             }`}
             style={{ "--pl": `${px}px`, "--pw": `${pw}px` } as CSSProperties}
