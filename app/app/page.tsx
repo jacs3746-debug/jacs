@@ -10,7 +10,7 @@ export default function AppHome() {
       {/* sticky header pieces must be direct children of this wrapper */}
       <HomeHeader />
 
-      <div className="space-y-12 pt-2 lg:pt-4">
+      <div className="space-y-4 pt-2 lg:pt-4">
         <Rail title="Services around you" hint="Newest first" items={topListed(listings, 10)} />
         <Rail title="Most used" hint="Booked the most" items={mostUsed(listings, 10)} />
         <Rail title="Top rated" hint="Highest rated" items={topRated(listings, 10)} />

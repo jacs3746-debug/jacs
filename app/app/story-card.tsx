@@ -42,7 +42,7 @@ export default function StoryCard({ item, priority = false }: { item: Listing; p
             >
               ★ {item.rating.toFixed(1)}
             </p>
-            <p className="line-clamp-2 text-[13px] font-medium leading-tight tracking-[-0.01em] text-white sm:text-[15px] lg:text-base">
+            <p className="line-clamp-1 overflow-elipsis text-[13px] font-medium leading-tight tracking-[-0.01em] text-white sm:text-[15px] lg:text-base">
               {item.title}
             </p>
           </div>

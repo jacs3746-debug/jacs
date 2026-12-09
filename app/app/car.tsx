@@ -2,7 +2,7 @@ import { useId, type SVGProps } from "react";
 
 // car — IconsRoom v2 (MIT). Plays on hover; add the class "ki-on" to play it from code.
 // `hue` recolours the glass (0–360).
-export function CarIcon({ size = 20, hue = 250, className = "", style, ...props }: SVGProps<SVGSVGElement> & { size?: number; hue?: number }) {
+export function CarIcon({ size = 24, hue = 250, className = "", style, ...props }: SVGProps<SVGSVGElement> & { size?: number; hue?: number }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   return (
     <svg

@@ -36,27 +36,27 @@ const nav: NavItem[] = [
   { 
     label: "Home", 
     href: "/app", 
-    icon: (a) => <HomeIcon size={20} hue={255} className={a ? "ki-on" : ""}  /> 
+    icon: (a) => <HomeIcon size={24} hue={255} className={a ? "ki-on" : ""}  /> 
   },
   { 
     label: "Bouncers", 
     href: "/app/bouncers", 
-    icon: (a) => <LockIcon className={`size-[20] ${a ? "ki-on" : ""}`} hue={255} /> 
+    icon: (a) => <LockIcon className={`size-[24] ${a ? "ki-on" : ""}`} hue={255} /> 
   },
   { 
     label: "Cars", 
     href: "/app/cars", 
-    icon: (a) => <CarIcon className={`size-[20] ${a ? "ki-on" : ""}`} hue={255} /> 
+    icon: (a) => <CarIcon className={`size-[24] ${a ? "ki-on" : ""}`} hue={255} /> 
   },
   { 
     label: "Apartments", 
     href: "/app/apartments", 
-    icon: (a) => <BuildingIcon className={`size-[20px] ${a ? "ki-on" : ""}`} hue={255} /> 
+    icon: (a) => <BuildingIcon className={`size-[24px] ${a ? "ki-on" : ""}`} hue={255} /> 
   },
   {
     label: "Bookings",
     href: "/app/bookings",
-    icon: (a) => <CalendarDayIcon size={20} hue={255} className={a ? "ki-on" : ""} />,
+    icon: (a) => <CalendarDayIcon size={24} hue={255} className={a ? "ki-on" : ""} />,
     badge: 2,
   },
 ];
