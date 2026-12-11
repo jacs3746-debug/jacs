@@ -1,4 +1,4 @@
-import type { Listing } from "./listings";
+import type { Listing } from "../listings";
 
 export type Msg = { id: string; from: "me" | "them"; text: string; time: string };
 
