@@ -241,7 +241,7 @@ export function MobileSearchSheet({
                     <ServiceIcon value={t.value} size={38} playing={on} />
                   </span>
                   <span className="flex flex-col items-center">
-                    <span className={`text-[12px] ${on ? "font-semibold text-[#0D121B]" : "font-medium text-[#0D121B]/60"}`}>
+                    <span className={`text-[12px] ${on ? "font-medium text-[#0D121B]" : "font-medium text-[#0D121B]/60"}`}>
                       {t.label}
                     </span>
                     <span className={`mt-1 h-0.5 w-full rounded-full ${on ? "bg-[#0D121B]" : "bg-transparent"}`} />
@@ -263,7 +263,7 @@ export function MobileSearchSheet({
         {/* the two cards: one open at a time */}
         <div className="flex min-h-0 flex-1 flex-col gap-3 px-3 pb-3 pt-3 sm:px-5">
           {step === "where" ? (
-            <section className={`flex min-h-0 flex-1 flex-col overflow-hidden rounded-[24px] bg-white p-5 pb-0 ${thin}`}>
+            <section className={`flex min-h-0 flex-1 flex-col overflow-hidden rounded-[24px] bg-white p-4 pb-0 ${thin}`}>
               <h2 className="text-[22px] font-bold tracking-[-0.03em] text-[#0D121B]">Where?</h2>
               <label className="mt-4 flex h-12 shrink-0 items-center gap-3 rounded-xl border border-[#0D121B]/40 px-3.5 focus-within:border-[#0D121B] focus-within:ring-1 focus-within:ring-[#0D121B]">
                 <Search className="size-[18px] shrink-0 text-[#0D121B]" strokeWidth={2.2} aria-hidden="true" />
@@ -331,14 +331,14 @@ export function MobileSearchSheet({
               className={`${press} ${light} h-14 w-full shrink-0 justify-between rounded-[18px] px-5 text-[15px]`}
             >
               <span className="font-medium text-[#0D121B]/60">Where</span>
-              <span className="min-w-0 truncate pl-4 font-semibold text-[#0D121B]">
+              <span className="min-w-0 truncate pl-4 font-medium text-[#0D121B]">
                 {value.city ? stateText(value) : "Add state"}
               </span>
             </button>
           )}
 
           {step === "name" ? (
-            <section className={`shrink-0 rounded-[24px] bg-white p-5 ${thin}`}>
+            <section className={`shrink-0 rounded-[24px] bg-white p-4 ${thin}`}>
               <h2 className="text-[22px] font-bold tracking-[-0.03em] text-[#0D121B]">Called?</h2>
               <label className="mt-4 flex h-12 items-center gap-3 rounded-xl border border-[#0D121B]/40 px-3.5 focus-within:border-[#0D121B] focus-within:ring-1 focus-within:ring-[#0D121B]">
                 <Search className="size-[18px] shrink-0 text-[#0D121B]" strokeWidth={2.2} aria-hidden="true" />
@@ -376,7 +376,7 @@ export function MobileSearchSheet({
               className={`${press} ${light} h-14 w-full shrink-0 justify-between rounded-[18px] px-5 text-[15px]`}
             >
               <span className="font-medium text-[#0D121B]/60">Called</span>
-              <span className="min-w-0 truncate pl-4 font-semibold text-[#0D121B]">
+              <span className="min-w-0 truncate pl-4 font-medium text-[#0D121B]">
                 {value.q.trim() || "Add name or partner"}
               </span>
             </button>
@@ -393,14 +393,14 @@ export function MobileSearchSheet({
               setText("");
             }}
             disabled={count === 0}
-            className="text-[15px] font-semibold text-[#0D121B] underline underline-offset-4 outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-[#0A6CF0] disabled:no-underline disabled:opacity-35"
+            className="text-[15px] font-medium text-[#0D121B] underline underline-offset-4 outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-[#0A6CF0] disabled:no-underline disabled:opacity-35"
           >
             Clear all
           </button>
           <button
             type="button"
             onClick={go}
-            className={`${press} ${primary} h-11 justify-center gap-2 rounded-[14px] px-5 text-[15px]`}
+            className={`${press} ${primary} h-10 justify-center gap-2 rounded-[14px] px-5 text-[15px]`}
           >
             <Search className="size-[18px]" strokeWidth={2.5} aria-hidden="true" />
             {count ? "Search" : "Show all"}

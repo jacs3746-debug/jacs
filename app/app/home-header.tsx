@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Search } from "lucide-react";
@@ -14,6 +15,7 @@ import DiscoverBar, {
 } from "./discover-bar";
 import { MobileSearchPill, MobileSearchSheet, MobileServiceChips } from "./mobile-search";
 import ServiceStickers from "./service-stickers";
+import { kindMeta, type Kind } from "./listings";
 
 /* Desktop: headline and tagline on the left, the service stickers standing behind the top-right edge of
    the bar, and the bar itself filling the full width. As you scroll, the headline, stickers and bar fade
@@ -32,12 +34,23 @@ const FIXED_RIGHT = 36; // px from viewport right (12px frame + 24px)
 // phones and tablets start with the search pill, like Airbnb. Set this to true to put the headline above it.
 const MOBILE_HEADLINE = false;
 
-const HEADLINE = "Book trusted security, cars and apartments";
-const SUBLINE = "Verified partner agencies across Nigeria, all in one search.";
+const HOME_HEADLINE = "Book trusted security, cars and apartments";
+const HOME_SUBLINE = "Verified partner agencies across Nigeria, all in one search.";
+
+/* The headline follows the route: home gets the main pitch, /cars, /apartments and /bouncers get their own
+   name and blurb from kindMeta (listings.ts), so the copy lives in one place. */
+function useHeroCopy() {
+  const segments = (usePathname() ?? "/").split("/").filter(Boolean);
+  const kind = (Object.keys(kindMeta) as Kind[]).find((k) => segments.includes(k));
+  return kind
+    ? { kind, headline: kindMeta[kind].plural, subline: kindMeta[kind].blurb }
+    : { kind: null, headline: HOME_HEADLINE, subline: HOME_SUBLINE };
+}
 
 const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 export default function HomeHeader() {
+  const { kind: routeKind, headline: HEADLINE, subline: SUBLINE } = useHeroCopy();
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subRef = useRef<HTMLParagraphElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
@@ -45,6 +58,11 @@ export default function HomeHeader() {
   const compactRef = useRef<HTMLDivElement>(null);
 
   const [search, setSearch] = useState<SearchValue>(emptySearch); // one search, shared by every bar below
+  /* entering a page picks its service everywhere: the stickers, the bar, the compact pill and the phone chips.
+     Home clears it. The person can still change it afterwards, until they navigate again. */
+  useEffect(() => {
+    setSearch((s) => ({ ...s, service: routeKind ?? emptySearch.service }));
+  }, [routeKind]);
   const [collapsed, setCollapsed] = useState(false);
   const [openD, setOpenD] = useState<Field | null>(null); // desktop expanded bar (and the field it opens on)
   const [openM, setOpenM] = useState(false); // phone sheet
@@ -127,7 +145,7 @@ export default function HomeHeader() {
 
   // compact pill: navy. Picked parts are white, unset parts are faded.
   const seg =
-    "h-full min-w-0 truncate rounded-xl px-4 text-sm font-semibold outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white";
+    "h-full min-w-0 truncate rounded-xl px-4 text-sm font-medium outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white";
 
   return (
     <>

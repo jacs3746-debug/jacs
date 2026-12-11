@@ -34,7 +34,7 @@ const line = (active: boolean) => (active ? 2.2 : 1.8);
 const nav: NavItem[] = [
   // { label: "Search", href: "/app#search", icon: () => <House className="size-[22px]" />, desktopOnly: true },
   { 
-    label: "Home", 
+    label: "Welcome", 
     href: "/app", 
     icon: (a) => <HomeIcon size={24} hue={255} className={a ? "ki-on" : ""}  /> 
   },

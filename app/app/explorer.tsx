@@ -199,7 +199,7 @@ export default function Explorer({ items, kind, title = "All listings" }: { item
       {/* grid */}
       {shown.length ? (
         <div
-          className="mt-5 grid grid-cols-2 gap-y-1 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]"
+          className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))]"
           style={{ ["--cols" as string]: cols }}
         >
           {shown.map((l, i) => (
