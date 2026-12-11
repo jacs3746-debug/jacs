@@ -37,20 +37,21 @@ const MOBILE_HEADLINE = false;
 const HOME_HEADLINE = "Book trusted security, cars and apartments";
 const HOME_SUBLINE = "Verified partner agencies across Nigeria, all in one search.";
 
-/* The headline follows the route: home gets the main pitch, /cars, /apartments and /bouncers get their own
-   name and blurb from kindMeta (listings.ts), so the copy lives in one place. */
+/* The header is only for the browse pages: "/", and one page per service (/cars or /car, and so on).
+   Every other route (a single listing, /bookings, checkout, anything you add later) hides it automatically,
+   so there is nothing to remember to switch off. The headline follows the route: home gets the main pitch,
+   the three services get their own name and blurb from kindMeta (listings.ts). */
 function useHeroCopy() {
   const segments = (usePathname() ?? "/").split("/").filter(Boolean);
-  const kind = (Object.keys(kindMeta) as Kind[]).find((k) => segments.includes(k));
-  return kind
-    ? { kind, headline: kindMeta[kind].plural, subline: kindMeta[kind].blurb }
-    : { kind: null, headline: HOME_HEADLINE, subline: HOME_SUBLINE };
+  // /car, /cars, /bouncer, /bouncers, /apartment, /apartments all count
+  const one = (v: string) => v.toLowerCase().replace(/s$/, "");
+  const kind = segments.length === 1 ? (Object.keys(kindMeta) as Kind[]).find((k) => one(k) === one(segments[0])) : undefined;
+  if (kind) return { kind, hidden: false, headline: kindMeta[kind].plural, subline: kindMeta[kind].blurb };
+  return { kind: null, hidden: segments.length > 0, headline: HOME_HEADLINE, subline: HOME_SUBLINE };
 }
 
-const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
-
 export default function HomeHeader() {
-  const { kind: routeKind, headline: HEADLINE, subline: SUBLINE } = useHeroCopy();
+  const { kind: routeKind, hidden, headline: HEADLINE, subline: SUBLINE } = useHeroCopy();
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subRef = useRef<HTMLParagraphElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
@@ -116,7 +117,7 @@ export default function HomeHeader() {
     });
 
     return () => mm.revert();
-  }, []);
+  }, [hidden]);
 
   /* keep hidden things out of the tab order */
   useEffect(() => {
@@ -146,6 +147,8 @@ export default function HomeHeader() {
   // compact pill: navy. Picked parts are white, unset parts are faded.
   const seg =
     "h-full min-w-0 truncate rounded-xl px-4 text-sm font-medium outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white";
+
+  if (hidden) return null; // not a browse page: no search bar, no floating pill
 
   return (
     <>
@@ -217,7 +220,7 @@ export default function HomeHeader() {
       {/* ---------- desktop: the compact sticky pill ---------- */}
       <div
         ref={compactRef}
-        className={`fixed z-30 hidden origin-top-right transition-[opacity,transform] duration-200 ${ease} lg:block`}
+        className={`fixed z-30 hidden origin-top-right transition-[opacity,transform] duration-200 ease lg:block`}
         style={{
           top: FIXED_TOP,
           right: FIXED_RIGHT,
@@ -252,7 +255,7 @@ export default function HomeHeader() {
       {/* ---------- desktop: the full bar growing out of the compact pill ---------- */}
       {popD.mounted ? (
         <div
-          className={`fixed z-40 hidden origin-top-right rounded-[20px] transition-[opacity,transform] duration-200 ${ease} lg:block ${
+          className={`fixed z-40 hidden origin-top-right rounded-[20px] transition-[opacity,transform] duration-200 ease lg:block ${
             popD.shown ? "translate-y-0 scale-100 opacity-100" : "-translate-y-1.5 scale-[0.92] opacity-0"
           }`}
           style={{ top: FIXED_TOP, right: FIXED_RIGHT, width: "min(56rem, calc(100vw - 17rem))" }}

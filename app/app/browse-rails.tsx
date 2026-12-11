@@ -20,7 +20,7 @@ export default function BrowseRails({ items, kind }: { items: Listing[]; kind?: 
   const inCity = (c: City) => pool.filter((l) => l.city === c);
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6 lg:space-y-10">
       {CITIES.map((c) => (
         <Rail
           key={c}

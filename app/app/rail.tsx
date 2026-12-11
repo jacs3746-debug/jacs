@@ -70,7 +70,7 @@ export default function Rail({ title, href, items }: { title: string; href?: str
             </Link>
           ) : null}
         </div>
-        <div className="hidden gap-2 sm:flex">
+        <div className=" gap-2 flex">
           <button type="button" onClick={() => scroll(-1)} disabled={!canPrev} aria-label={`Scroll ${title} left`} className={arrow}>
             <ChevronLeft className="size-5" strokeWidth={2} aria-hidden="true" />
           </button>

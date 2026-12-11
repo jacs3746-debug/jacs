@@ -8,7 +8,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       {/* The search header lives here so every browse page shares it, and keeps its state between pages.
           It hides itself on other routes (detail pages, bookings...). It must stay a direct child of the shell. */}
       <Suspense fallback={null}>
-        <HomeHeader />
+        <HomeHeader/>
       </Suspense>
       {children}
     </AppShell>

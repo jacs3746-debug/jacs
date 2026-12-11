@@ -10,6 +10,10 @@ import { BuildingIcon } from "./building";
 import { HomeIcon } from "./home";
 import { CarIcon } from "./car";
 import { LockIcon } from "./lock";
+import { ChatIcon } from "./chat";
+import { UserIcon } from "./user";
+import { HeartIcon } from "./heart";
+
 
 /**
  * Each item draws its own icon for the phone bar: `icon(active)`.
@@ -34,29 +38,30 @@ const line = (active: boolean) => (active ? 2.2 : 1.8);
 const nav: NavItem[] = [
   // { label: "Search", href: "/app#search", icon: () => <House className="size-[22px]" />, desktopOnly: true },
   { 
-    label: "Welcome", 
+    label: "Home", 
     href: "/app", 
-    icon: (a) => <HomeIcon size={24} hue={255} className={a ? "ki-on" : ""}  /> 
+    icon: (a) => <HomeIcon size={28} hue={255} className={a ? "ki-on" : ""}  /> 
   },
   { 
-    label: "Bouncers", 
+    label: "Wishlist", 
     href: "/app/bouncers", 
-    icon: (a) => <LockIcon className={`size-[24] ${a ? "ki-on" : ""}`} hue={255} /> 
+    icon: (a) => <HeartIcon className={`size-[28] ${a ? "ki-on" : ""}`} hue={255} /> 
   },
   { 
-    label: "Cars", 
-    href: "/app/cars", 
-    icon: (a) => <CarIcon className={`size-[24] ${a ? "ki-on" : ""}`} hue={255} /> 
+    label: "Messages", 
+    href: "/app/messages", 
+    badge: 12,
+    icon: (a) => <ChatIcon className={`size-[28] ${a ? "ki-on" : ""}`} hue={255} /> 
   },
   { 
-    label: "Apartments", 
-    href: "/app/apartments", 
-    icon: (a) => <BuildingIcon className={`size-[24px] ${a ? "ki-on" : ""}`} hue={255} /> 
+    label: "Account", 
+    href: "/app/profile", 
+    icon: (a) => <UserIcon className={`size-[28px] ${a ? "ki-on" : ""}`} hue={255} /> 
   },
   {
     label: "Bookings",
     href: "/app/bookings",
-    icon: (a) => <CalendarDayIcon size={24} hue={255} className={a ? "ki-on" : ""} />,
+    icon: (a) => <CalendarDayIcon size={28} hue={255} className={a ? "ki-on" : ""} />,
     badge: 2,
   },
 ];
@@ -122,7 +127,7 @@ export default function AppShell({ children }: { children: any }) {
             {hasUnread ? <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-[#C8F54A]" /> : null}
           </Link>
           <Link
-            href="/app/account"
+            href="/app/profile"
             aria-label="My account"
             className="w-fit text-white/70 outline-none transition-colors hover:text-white focus-visible:text-white"
           >
@@ -133,7 +138,7 @@ export default function AppShell({ children }: { children: any }) {
 
       {/* the big rounded panel */}
       <main className="lg:py-1 lg:pl-[216px] lg:pr-1">
-        <div className="lg:min-h-[calc(100dvh-1.5rem)] lg:rounded-[28px] lg:bg-[#ffffff]">
+        <div className="lg:min-h-[calc(100dvh-2px)] h-full lg:rounded-[28px] lg:bg-[#ffffff]">
           <div className="mx-auto max-w-[1160px] px-3 pb-24 pt-7 sm:px-8 lg:px-10 lg:pb-14 lg:pt-10">{children}</div>
         </div>
       </main>
