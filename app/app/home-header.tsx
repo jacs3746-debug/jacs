@@ -37,17 +37,20 @@ const MOBILE_HEADLINE = false;
 const HOME_HEADLINE = "Book trusted security, cars and apartments";
 const HOME_SUBLINE = "Verified partner agencies across Nigeria, all in one search.";
 
-/* The bar shows ONLY on these four pages. Every other page (/bookings, /profile, /messages, a single listing,
-   checkout, anything new) hides it automatically. */
-const SHOW_ON = ["app", "apartments", "cars", "bouncers"];
+/* The bar shows ONLY on these four pages: /app, /app/apartments, /app/cars, /app/bouncers.
+   Every other page (/app/bookings, /app/profile, /app/messages, a single listing, checkout, anything new)
+   hides it automatically. */
+const SHOW_ON = ["apartments", "cars", "bouncers"];
 
-/* The headline follows the route: /app gets the main pitch; /cars, /apartments and /bouncers get their own
+/* The headline follows the route: /app gets the main pitch; the three service pages get their own
    name and blurb from kindMeta (listings.ts). */
 function useHeroCopy() {
-  const segments = (usePathname() ?? "/").split("/").filter(Boolean);
-  const first = segments[0]?.toLowerCase() ?? "";
-  const hidden = !(segments.length === 1 && SHOW_ON.includes(first));
-  const kind = (Object.keys(kindMeta) as Kind[]).find((k) => k.toLowerCase() === first);
+  const segments = (usePathname() ?? "/").split("/").filter(Boolean).map((x) => x.toLowerCase());
+  const inApp = segments[0] === "app";
+  const isHome = inApp && segments.length === 1;
+  const isService = inApp && segments.length === 2 && SHOW_ON.includes(segments[1]);
+  const hidden = !(isHome || isService);
+  const kind = isService ? (Object.keys(kindMeta) as Kind[]).find((k) => k.toLowerCase() === segments[1]) : undefined;
   return kind
     ? { kind, hidden, headline: kindMeta[kind].plural, subline: kindMeta[kind].blurb }
     : { kind: null, hidden, headline: HOME_HEADLINE, subline: HOME_SUBLINE };
@@ -180,13 +183,18 @@ export default function HomeHeader() {
         </header>
       ) : null}
 
-      <div className="sticky top-0 z-30 -mx-3 bg-[#F1F6FD]/95 px-3 pb-2 pt-2 backdrop-blur sm:-mx-8 sm:px-8 lg:hidden">
-        <MobileSearchPill value={search} onOpen={() => setOpenM(true)} />
+      {/* phones: the search pill and the service chips stay pinned together at the top. Kept slim with tight padding. */}
+      <div className="sticky top-0 z-30 -mx-3 bg-[#F1F6FD]/95 px-3 pb-1.5 pt-1.5 backdrop-blur sm:-mx-8 sm:px-8 lg:hidden">
+        {/* search pill: a touch shorter than before (44px). Change h-11 below to taste. */}
+        <div className="[&_button]:!h-11 [&_a]:!h-11">
+          <MobileSearchPill value={search} onOpen={() => setOpenM(true)} />
+        </div>
+        {/* chips: back to their own original size */}
+        <div className="mt-1.5">
+          <MobileServiceChips value={search.service} onChange={(service) => setSearch({ ...search, service })} />
+        </div>
       </div>
-
-      <div className="pb-5 pt-1 lg:hidden">
-        <MobileServiceChips value={search.service} onChange={(service) => setSearch({ ...search, service })} />
-      </div>
+      <div className="h-3 lg:hidden" aria-hidden="true" />
 
       <MobileSearchSheet open={openM} onClose={() => setOpenM(false)} value={search} onChange={setSearch} />
 

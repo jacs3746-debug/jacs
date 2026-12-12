@@ -15,7 +15,7 @@ const initials = (s: string) =>
 
 function Avatar({ name, size = "size-11" }: { name: string; size?: string }) {
   return (
-    <span className={`grid ${size} shrink-0 place-items-center rounded-full bg-[#F1F6FD] text-[13px] font-semibold text-[#0D121B]`} aria-hidden="true">
+    <span className={`grid ${size} shrink-0 place-items-center rounded-full bg-[#F1F6FD] text-[13px] font-medium text-[#0D121B]`} aria-hidden="true">
       {initials(name)}
     </span>
   );
@@ -87,7 +87,7 @@ export default function MessagesView({ initial }: { initial: Convo[] }) {
                       <Avatar name={c.partner} />
                       <span className="min-w-0 flex-1">
                         <span className="flex items-baseline justify-between gap-2">
-                          <span className={`truncate text-sm ${c.unread ? "font-semibold" : "font-medium"}`}>{c.partner}</span>
+                          <span className={`truncate text-sm ${c.unread ? "font-medium" : "font-medium"}`}>{c.partner}</span>
                           <span className="shrink-0 text-[11px] text-[#0D121B]/45">{last.time.split(",")[0]}</span>
                         </span>
                         <span className="block truncate text-xs text-[#0D121B]/50">{c.about}</span>
@@ -97,7 +97,7 @@ export default function MessagesView({ initial }: { initial: Convo[] }) {
                         </span>
                       </span>
                       {c.unread ? (
-                        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#0A6CF0] text-[11px] font-semibold text-white">{c.unread}</span>
+                        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[#0A6CF0] text-[11px] font-medium text-white">{c.unread}</span>
                       ) : null}
                     </button>
                   </li>
@@ -116,7 +116,7 @@ export default function MessagesView({ initial }: { initial: Convo[] }) {
               </div>
               <Avatar name={active.partner} size="size-10" />
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold">{active.partner}</p>
+                <p className="truncate text-sm font-medium">{active.partner}</p>
                 <p className="truncate text-xs text-[#0D121B]/55">
                   {active.about} · {active.city}
                 </p>
@@ -167,10 +167,10 @@ export default function MessagesView({ initial }: { initial: Convo[] }) {
       ) : (
         <div className="rounded-[20px] bg-white px-6 py-14 text-center ring-1 ring-[#0D121B]/10">
           <MessageSquare className="mx-auto size-6 text-[#0D121B]/40" aria-hidden="true" />
-          <p className="mt-3 text-sm font-semibold">No messages yet.</p>
+          <p className="mt-3 text-sm font-medium">No messages yet.</p>
           <p className="mt-1 text-sm text-[#0D121B]/60">Message a partner from any listing and the chat shows up here.</p>
           <div className="mt-4 flex justify-center">
-            <Button href="/">Start exploring</Button>
+            <Button href="/app">Start exploring</Button>
           </div>
         </div>
       )}

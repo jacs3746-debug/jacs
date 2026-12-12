@@ -1,13 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/app/components/button"; // adjust to wherever your Button lives
 import StoryCard from "./story-card";
 import type { Listing } from "./listings";
 
-const arrow =
-  "grid size-8 place-items-center rounded-full bg-[#E6EEFB] cursor-pointer text-[#0D121B] outline-none transition-[opacity,transform] hover:scale-105 focus-visible:ring-2 focus-visible:ring-[#0A6CF0] disabled:pointer-events-none disabled:opacity-35";
+// The original light-blue (#E6EEFB), now with the Button treatment: faint gradient, inset hairline rings, tight drop shadow.
+const lightBtn =
+  "!bg-[#E6EEFB] !text-[#0D121B] !bg-[image:linear-gradient(rgba(255,255,255,0.55),rgba(255,255,255,0)_60%,rgba(0,0,0,0.03))] " +
+  "!shadow-[0_1px_3px_rgba(13,18,27,0.18),inset_0_1px_0_rgba(255,255,255,0.7),inset_0_0_0_1px_rgba(13,18,27,0.08)] hover:!bg-[#DCE7F8]";
+const round = `!size-9 !rounded-full !px-0 !gap-0 [&_svg]:!size-4 ${lightBtn}`; // icon-only circle, same size as before
 
 /**
  * A titled, horizontally scrolling row of cards with left / right arrows.
@@ -61,22 +64,18 @@ export default function Rail({ title, href, items }: { title: string; href?: str
         <div className="flex min-w-0 items-center gap-2.5">
           <h2 className="truncate text-xl font-semibold tracking-[-0.02em] sm:text-[22px]">{title}</h2>
           {href ? (
-            <Link
-              href={href}
-              aria-label={`See all: ${title}`}
-              className="grid size-7 shrink-0 place-items-center rounded-full bg-[#E6EEFB] text-[#0D121B] outline-none transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-[#0A6CF0]"
-            >
-              <ArrowRight className="size-4" strokeWidth={2} aria-hidden="true" />
-            </Link>
+            <Button href={href} variant="outline" size="sm" aria-label={`See all: ${title}`} className={`!size-8 !rounded-full !px-0 !gap-0 [&_svg]:!size-4 ${lightBtn}`}>
+              <ArrowRight strokeWidth={2} aria-hidden="true" />
+            </Button>
           ) : null}
         </div>
-        <div className=" gap-2 flex">
-          <button type="button" onClick={() => scroll(-1)} disabled={!canPrev} aria-label={`Scroll ${title} left`} className={arrow}>
-            <ChevronLeft className="size-5" strokeWidth={2} aria-hidden="true" />
-          </button>
-          <button type="button" onClick={() => scroll(1)} disabled={!canNext} aria-label={`Scroll ${title} right`} className={arrow}>
-            <ChevronRight className="size-5" strokeWidth={2} aria-hidden="true" />
-          </button>
+        <div className="hidden gap-2 sm:flex">
+          <Button variant="outline" size="sm" onClick={() => scroll(-1)} disabled={!canPrev} aria-label={`Scroll ${title} left`} className={round}>
+            <ChevronLeft strokeWidth={2} aria-hidden="true" />
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => scroll(1)} disabled={!canNext} aria-label={`Scroll ${title} right`} className={round}>
+            <ChevronRight strokeWidth={2} aria-hidden="true" />
+          </Button>
         </div>
       </div>
       <ul

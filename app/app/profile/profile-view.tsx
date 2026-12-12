@@ -91,13 +91,13 @@ export default function ProfileView({ initial }: { initial: Profile }) {
               {initials(saved.name)}
             </span>
             <div className="min-w-0">
-              <p className="truncate text-base font-semibold tracking-[-0.02em] text-white">{saved.name}</p>
+              <p className="truncate text-base font-medium tracking-[-0.02em] text-white">{saved.name}</p>
               <p className="truncate text-[13px] text-white/60">{saved.email}</p>
             </div>
           </div>
           <div className="mt-4 flex items-center justify-between gap-3">
             <p className="text-[13px] text-white/60">Member since {saved.memberSince}</p>
-            <Button href="/bookings" size="sm">
+            <Button href="/app/bookings" size="sm">
               My bookings
             </Button>
           </div>
@@ -106,7 +106,7 @@ export default function ProfileView({ initial }: { initial: Profile }) {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <form onSubmit={save} className={card} aria-label="Personal information">
-          <h2 className="text-base font-semibold tracking-[-0.02em]">Personal information</h2>
+          <h2 className="text-base font-medium tracking-[-0.02em]">Personal information</h2>
           <p className="mt-0.5 text-[13px] text-[#0D121B]/55">Partners see your name and phone number once you book.</p>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -146,7 +146,7 @@ export default function ProfileView({ initial }: { initial: Profile }) {
 
         <div className="space-y-4">
           <section className={card} aria-label="Notifications">
-            <h2 className="text-base font-semibold tracking-[-0.02em]">Notifications</h2>
+            <h2 className="text-base font-medium tracking-[-0.02em]">Notifications</h2>
             <div className="mt-2 divide-y divide-[#0D121B]/8">
               <Switch on={prefs.bookings} onChange={(v) => setPrefs({ ...prefs, bookings: v })} label="Booking updates" hint="Confirmations, changes and reminders." />
               <Switch on={prefs.messages} onChange={(v) => setPrefs({ ...prefs, messages: v })} label="Messages" hint="When a partner replies to you." />
@@ -155,7 +155,7 @@ export default function ProfileView({ initial }: { initial: Profile }) {
           </section>
 
           <section className={card} aria-label="Security">
-            <h2 className="text-base font-semibold tracking-[-0.02em]">Security</h2>
+            <h2 className="text-base font-medium tracking-[-0.02em]">Security</h2>
             <p className="mt-0.5 text-[13px] text-[#0D121B]/55">Keep your account safe.</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {/* TODO: wire to your auth */}

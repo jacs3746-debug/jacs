@@ -89,7 +89,7 @@ function Actions({
           Cancel
         </Button>
       )}
-      <Button href={`/${b.listing.kind}`} variant={b.status === "upcoming" ? "outline" : "primary"} size="sm" rightIcon={<ArrowRight aria-hidden="true" />}>
+      <Button href={kindMeta[b.listing.kind].href} variant={b.status === "upcoming" ? "outline" : "primary"} size="sm" rightIcon={<ArrowRight aria-hidden="true" />}>
         {b.status === "upcoming" ? "More" : "Book again"}: {meta.plural.toLowerCase()}
       </Button>
     </div>
@@ -147,7 +147,7 @@ export default function BookingsView({ initial }: { initial: Booking[] }) {
                 <p className="text-[13px] text-white/60">
                   {counts.upcoming} upcoming · {counts.completed} done
                 </p>
-                <Button href="/" size="sm">
+                <Button href="/app" size="sm">
                   Book more
                 </Button>
               </div>
@@ -157,7 +157,7 @@ export default function BookingsView({ initial }: { initial: Booking[] }) {
               <p className="text-xs font-medium text-white/60">Next up</p>
               <p className="mt-1 text-base font-medium tracking-[-0.02em] text-white">Nothing planned yet</p>
               <div className="mt-4">
-                <Button href="/" size="sm">
+                <Button href="/app" size="sm">
                   Start exploring
                 </Button>
               </div>
@@ -284,7 +284,7 @@ export default function BookingsView({ initial }: { initial: Booking[] }) {
         <div className="mt-5 rounded-[20px] bg-white px-6 py-14 text-center ring-1 ring-[#0D121B]/10">
           <p className="text-sm font-medium">{current.empty}</p>
           <div className="mt-4 flex justify-center">
-            <Button href="/">Start exploring</Button>
+            <Button href="/app">Start exploring</Button>
           </div>
         </div>
       )}
