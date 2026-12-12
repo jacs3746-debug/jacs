@@ -142,7 +142,7 @@ export default function SiteFooter({ year = 2026 }: SiteFooterProps) {
                 aria-label="JACS, back to top"
                 className="inline-block rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6CF0]"
               >
-                <Image src="/jacs-logo.png" alt="JACS" width={56} height={56} className="size-14 rounded-xl" />
+                <Image src="/jacs-logo.png" alt="JACS" width={40} height={40} className="size-10 rounded-xl" />
               </a>
               <p className="mt-5 max-w-sm text-[17px] leading-normal text-[#0D121B]/65">
                 Verified security, rides and stays, all in one place.

@@ -37,17 +37,20 @@ const MOBILE_HEADLINE = false;
 const HOME_HEADLINE = "Book trusted security, cars and apartments";
 const HOME_SUBLINE = "Verified partner agencies across Nigeria, all in one search.";
 
-/* The header is only for the browse pages: "/", and one page per service (/cars or /car, and so on).
-   Every other route (a single listing, /bookings, checkout, anything you add later) hides it automatically,
-   so there is nothing to remember to switch off. The headline follows the route: home gets the main pitch,
-   the three services get their own name and blurb from kindMeta (listings.ts). */
+/* The bar shows ONLY on these four pages. Every other page (/bookings, /profile, /messages, a single listing,
+   checkout, anything new) hides it automatically. */
+const SHOW_ON = ["app", "apartments", "cars", "bouncers"];
+
+/* The headline follows the route: /app gets the main pitch; /cars, /apartments and /bouncers get their own
+   name and blurb from kindMeta (listings.ts). */
 function useHeroCopy() {
   const segments = (usePathname() ?? "/").split("/").filter(Boolean);
-  // /car, /cars, /bouncer, /bouncers, /apartment, /apartments all count
-  const one = (v: string) => v.toLowerCase().replace(/s$/, "");
-  const kind = segments.length === 1 ? (Object.keys(kindMeta) as Kind[]).find((k) => one(k) === one(segments[0])) : undefined;
-  if (kind) return { kind, hidden: false, headline: kindMeta[kind].plural, subline: kindMeta[kind].blurb };
-  return { kind: null, hidden: segments.length > 0, headline: HOME_HEADLINE, subline: HOME_SUBLINE };
+  const first = segments[0]?.toLowerCase() ?? "";
+  const hidden = !(segments.length === 1 && SHOW_ON.includes(first));
+  const kind = (Object.keys(kindMeta) as Kind[]).find((k) => k.toLowerCase() === first);
+  return kind
+    ? { kind, hidden, headline: kindMeta[kind].plural, subline: kindMeta[kind].blurb }
+    : { kind: null, hidden, headline: HOME_HEADLINE, subline: HOME_SUBLINE };
 }
 
 export default function HomeHeader() {
