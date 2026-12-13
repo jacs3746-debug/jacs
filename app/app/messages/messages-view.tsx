@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, MessageSquare, Send } from "lucide-react";
+import { ChevronLeft, MessagesSquare, Send } from "lucide-react";
 import { Button } from "@/app/components/button"; // adjust to wherever your Button lives
+import EmptyState from "../empty-state";
 import type { Convo } from "./messages-data";
 
 const initials = (s: string) =>
@@ -165,13 +166,10 @@ export default function MessagesView({ initial }: { initial: Convo[] }) {
           </section>
         </div>
       ) : (
-        <div className="rounded-[20px] bg-white px-6 py-14 text-center ring-1 ring-[#0D121B]/10">
-          <MessageSquare className="mx-auto size-6 text-[#0D121B]/40" aria-hidden="true" />
-          <p className="mt-3 text-sm font-medium">No messages yet.</p>
-          <p className="mt-1 text-sm text-[#0D121B]/60">Message a partner from any listing and the chat shows up here.</p>
-          <div className="mt-4 flex justify-center">
-            <Button href="/app">Start exploring</Button>
-          </div>
+        <div className="mt-5">
+        <EmptyState icon={MessagesSquare} title="No messages yet" text="Message a partner from any listing and your chat will show up here, so you never lose a reply.">
+          <Button href="/app">Start exploring</Button>
+        </EmptyState>
         </div>
       )}
     </div>

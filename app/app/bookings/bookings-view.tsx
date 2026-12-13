@@ -1,19 +1,22 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowRight, CalendarDays, CheckCircle2, Clock, MapPin, XCircle } from "lucide-react";
+import { ArrowRight, CalendarClock, CalendarDays, CalendarX, CheckCircle2, Clock, History, MapPin, XCircle, type LucideIcon } from "lucide-react";
 import { Button } from "@/app/components/button"; // adjust to wherever your Button lives
+import EmptyState from "../empty-state";
 import { kindMeta, naira } from "../listings";
 import type { Booking, BookingStatus } from "./bookings-data";
+import { CalendarDayIcon } from "../booking";
+
 
 /* Same look as the home header: big flat headline, grey subline, a navy card on the right (like the
    compact pill), a flat white bar of segments (like the search bar), and the same buttons everywhere:
    our Button component everywhere: primary (lime) = main action, outline = secondary, dark = confirm. */
 
-const tabs: { key: BookingStatus; label: string; empty: string }[] = [
-  { key: "upcoming", label: "Upcoming", empty: "You have no upcoming bookings." },
-  { key: "completed", label: "Past", empty: "Completed bookings will show up here." },
-  { key: "cancelled", label: "Cancelled", empty: "Nothing cancelled. Good." },
+const tabs: { key: BookingStatus; label: string; icon: LucideIcon; title: string; text: string }[] = [
+  { key: "upcoming", label: "Upcoming", icon: CalendarClock, title: "No upcoming bookings", text: "When you book a bouncer, a car or an apartment, it shows up here with all the details." },
+  { key: "completed", label: "Past", icon: History, title: "No past bookings yet", text: "Once a trip, ride or stay is done, you will find it here so you can book it again fast." },
+  { key: "cancelled", label: "Cancelled", icon: CalendarX, title: "Nothing cancelled", text: "Bookings you cancel will be listed here. For now, everything is on track." },
 ];
 
 const badge: Record<BookingStatus, { label: string; cls: string; Icon: typeof Clock }> = {
@@ -40,7 +43,7 @@ function DateBlock({ b }: { b: Booking }) {
   return (
     <div className="grid size-14 shrink-0 place-items-center rounded-[14px] bg-[#F1F6FD] text-center leading-none">
       <div>
-        <p className="text-[10px] font-medium uppercase tracking-wide text-[#0A6CF0]">{monthFmt.format(d(b.start))}</p>
+        <p className="text-[10px] font-semibold uppercase tracking-wide text-[#0A6CF0]">{monthFmt.format(d(b.start))}</p>
         <p className="mt-1 text-xl font-bold tracking-[-0.04em]">{dayFmt.format(d(b.start))}</p>
       </div>
     </div>
@@ -139,7 +142,7 @@ export default function BookingsView({ initial }: { initial: Booking[] }) {
           {next ? (
             <>
               <p className="text-xs font-medium text-white/60">Next up</p>
-              <p className="mt-1 truncate text-base font-medium tracking-[-0.02em] text-white">{next.listing.title}</p>
+              <p className="mt-1 truncate text-base font-semibold tracking-[-0.02em] text-white">{next.listing.title}</p>
               <p className="mt-0.5 text-[13px] text-white/60">
                 {range(next)} · {next.listing.city}
               </p>
@@ -155,7 +158,7 @@ export default function BookingsView({ initial }: { initial: Booking[] }) {
           ) : (
             <>
               <p className="text-xs font-medium text-white/60">Next up</p>
-              <p className="mt-1 text-base font-medium tracking-[-0.02em] text-white">Nothing planned yet</p>
+              <p className="mt-1 text-base font-semibold tracking-[-0.02em] text-white">Nothing planned yet</p>
               <div className="mt-4">
                 <Button href="/app" size="sm">
                   Start exploring
@@ -214,7 +217,7 @@ export default function BookingsView({ initial }: { initial: Booking[] }) {
                       <div className="flex min-w-0 items-center gap-3.5">
                         <DateBlock b={b} />
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium tracking-[-0.01em]">{b.listing.title}</p>
+                          <p className="truncate text-sm font-semibold tracking-[-0.01em]">{b.listing.title}</p>
                           <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-[#0D121B]/55">
                             <MapPin className="size-3 shrink-0" aria-hidden="true" />
                             {meta.plural.replace(/s$/, "")} · {b.listing.city} · {b.ref}
@@ -230,7 +233,7 @@ export default function BookingsView({ initial }: { initial: Booking[] }) {
                       </p>
                     </td>
                     <td className="hidden px-3 py-4 text-[13px] text-[#0D121B]/70 xl:table-cell">{b.listing.partner}</td>
-                    <td className="whitespace-nowrap px-3 py-4 text-sm font-medium">{naira(b.total)}</td>
+                    <td className="whitespace-nowrap px-3 py-4 text-sm font-semibold">{naira(b.total)}</td>
                     <td className="px-3 py-4">
                       <StatusPill status={b.status} />
                     </td>
@@ -255,7 +258,7 @@ export default function BookingsView({ initial }: { initial: Booking[] }) {
                     <DateBlock b={b} />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="truncate text-sm font-medium tracking-[-0.01em]">{b.listing.title}</p>
+                        <p className="truncate text-sm font-semibold tracking-[-0.01em]">{b.listing.title}</p>
                         <StatusPill status={b.status} />
                       </div>
                       <p className="mt-1 flex items-center gap-1 truncate text-xs text-[#0D121B]/55">
@@ -270,7 +273,7 @@ export default function BookingsView({ initial }: { initial: Booking[] }) {
                     </div>
                   </div>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-[15px] font-medium">
+                    <p className="text-[15px] font-semibold">
                       {naira(b.total)} <span className="text-xs font-normal text-[#0D121B]/50">{b.ref}</span>
                     </p>
                     <Actions b={b} confirming={confirming} setConfirming={setConfirming} cancel={cancel} />
@@ -281,11 +284,10 @@ export default function BookingsView({ initial }: { initial: Booking[] }) {
           </ul>
         </div>
       ) : (
-        <div className="mt-5 rounded-[20px] bg-white px-6 py-14 text-center ring-1 ring-[#0D121B]/10">
-          <p className="text-sm font-medium">{current.empty}</p>
-          <div className="mt-4 flex justify-center">
+        <div className="mt-5">
+          <EmptyState icon={CalendarDayIcon} title={current.title} text={current.text}>
             <Button href="/app">Start exploring</Button>
-          </div>
+          </EmptyState>
         </div>
       )}
     </div>

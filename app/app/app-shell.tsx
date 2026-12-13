@@ -44,7 +44,7 @@ const nav: NavItem[] = [
   },
   { 
     label: "Wishlist", 
-    href: "/app/bouncers", 
+    href: "/app/wishlist", 
     icon: (a) => <HeartIcon className={`size-[28] ${a ? "ki-on" : ""}`} hue={255} /> 
   },
   { 
