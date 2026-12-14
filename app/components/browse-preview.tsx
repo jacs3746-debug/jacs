@@ -51,23 +51,23 @@ type Listing = {
 
 // ---- SAMPLE DATA (15, in grid order: 5 columns x 3 rows) ----
 const layout: Listing[] = [
-  { id: "b1", cat: "Bouncer", title: "Event door team", price: "from ₦120,000/night", partner: "Shield Group", open: 6, img: "/bb.jpg", pos: "50% 30%" },
-  { id: "c1", cat: "Car", title: "Executive sedan with driver", price: "from ₦85,000/day", partner: "Arrow Fleet", open: 9, img: "/kokopee/img-6.png", pos: "50% 60%" },
-  { id: "a1", cat: "Apartment", title: "3-bed in Maitama", price: "₦6.5m/year", partner: "Crest Homes", open: 4, img: "/kokopee/img-12.webp" },
-  { id: "b2", cat: "Bouncer", title: "Personal protection", price: "from ₦60,000/day", partner: "Shield Group", open: 3, img: "/kokopee/img-1.png", pos: "40% 35%" },
-  { id: "c2", cat: "Car", title: "SUV for a weekend", price: "from ₦120,000/day", partner: "Arrow Fleet", open: 5, img: "/kokopee/img-7.png", pos: "50% 70%" },
+  { id: "b1", cat: "Bouncer", title: "Event door team", price: "from ₦120,000/night", partner: "Shield Group", open: 6, img: "/security/s1.jpg", pos: "50% 30%" },
+  { id: "c1", cat: "Car", title: "Executive sedan with driver", price: "from ₦85,000/day", partner: "Arrow Fleet", open: 9, img: "/cars/c1.jpg", pos: "50% 60%" },
+  { id: "a1", cat: "Apartment", title: "3-bed in Maitama", price: "₦6.5m/year", partner: "Crest Homes", open: 4, img: "/apartment/a4.jpg" },
+  { id: "b2", cat: "Bouncer", title: "Personal protection", price: "from ₦60,000/day", partner: "Shield Group", open: 3, img: "/security/s2.jpg", pos: "40% 35%" },
+  { id: "c2", cat: "Car", title: "SUV for a weekend", price: "from ₦120,000/day", partner: "Arrow Fleet", open: 5, img: "/cars/c2.jpg", pos: "50% 70%" },
 
-  { id: "a2", cat: "Apartment", title: "Studio in Lekki", price: "₦3.2m/year", partner: "Crest Homes", open: 7, img: "/kokopee/img-9.webp", pos: "20% 60%" },
-  { id: "b3", cat: "Bouncer", title: "Club security crew", price: "from ₦180,000/night", partner: "Shield Group", open: 2, img: "/b.jpg", pos: "50% 30%" },
+  { id: "a2", cat: "Apartment", title: "Studio in Lekki", price: "₦3.2m/year", partner: "Crest Homes", open: 7, img: "/apartment/a1.jpg", pos: "20% 60%" },
+  { id: "b3", cat: "Bouncer", title: "Club security crew", price: "from ₦180,000/night", partner: "Shield Group", open: 2, img: "/security/s3.jpg", pos: "50% 30%" },
   { id: "c3", cat: "Car", title: "Airport pickup van", price: "from ₦45,000/trip", partner: "Arrow Fleet", open: 8, img: "/kokopee/img-5.png", pos: "50% 60%" },
-  { id: "a3", cat: "Apartment", title: "2-bed in Wuse 2", price: "₦4.8m/year", partner: "Crest Homes", open: 5, img: "/kokopee/img-3.png" },
-  { id: "b4", cat: "Bouncer", title: "Wedding security", price: "from ₦90,000/day", partner: "Shield Group", open: 4, img: "/kokopee/img-1.png", pos: "50% 55%" },
+  { id: "a3", cat: "Apartment", title: "2-bed in Wuse 2", price: "₦4.8m/year", partner: "Crest Homes", open: 5, img: "/apartment/a2.jpg" },
+  { id: "b4", cat: "Bouncer", title: "Wedding security", price: "from ₦90,000/day", partner: "Shield Group", open: 4, img: "/security/s4.jpg", pos: "50% 55%" },
 
-  { id: "c4", cat: "Car", title: "Wedding car with chauffeur", price: "from ₦150,000/day", partner: "Arrow Fleet", open: 3, img: "/kokopee/img-6.png", pos: "50% 40%" },
-  { id: "a4", cat: "Apartment", title: "Duplex in Gwarinpa", price: "₦5.4m/year", partner: "Crest Homes", open: 2, img: "/kokopee/img-12.webp", pos: "60% 50%" },
-  { id: "b5", cat: "Bouncer", title: "Corporate event detail", price: "from ₦140,000/day", partner: "Shield Group", open: 5, img: "/bb.jpg", pos: "50% 55%" },
-  { id: "c5", cat: "Car", title: "Pickup for the weekend", price: "from ₦95,000/day", partner: "Arrow Fleet", open: 6, img: "/kokopee/img-7.png", pos: "50% 40%" },
-  { id: "a5", cat: "Apartment", title: "Serviced flat in Garki", price: "₦3.9m/year", partner: "Crest Homes", open: 8, img: "/kokopee/img-3.png", pos: "50% 40%" },
+  { id: "c4", cat: "Car", title: "Wedding car with chauffeur", price: "from ₦150,000/day", partner: "Arrow Fleet", open: 3, img: "/cars/c4.jpg", pos: "50% 40%" },
+  { id: "a4", cat: "Apartment", title: "Duplex in Gwarinpa", price: "₦5.4m/year", partner: "Crest Homes", open: 2, img: "/apartment/a5.jpg", pos: "60% 50%" },
+  { id: "b5", cat: "Bouncer", title: "Corporate event detail", price: "from ₦140,000/day", partner: "Shield Group", open: 5, img: "/security/s5.jpg", pos: "50% 55%" },
+  { id: "c5", cat: "Car", title: "Pickup for the weekend", price: "from ₦95,000/day", partner: "Arrow Fleet", open: 6, img: "/cars/c5.jpg", pos: "50% 40%" },
+  { id: "a5", cat: "Apartment", title: "Serviced flat in Garki", price: "₦3.9m/year", partner: "Crest Homes", open: 8, img: "/apartment/a3.jpg", pos: "50% 40%" },
 ];
 
 const filters: { key: "All" | Cat; label: string }[] = [

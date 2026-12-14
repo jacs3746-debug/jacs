@@ -79,7 +79,7 @@ function BrowseArt() {
     <div className="relative h-48 w-[19rem]">
       <div className="absolute bottom-0 left-0 h-44 w-[8.5rem] -rotate-[8deg]">
         <div className={photo}>
-          <Image src="/bb.jpg" alt="" fill sizes="120px" className="object-cover" />
+          <Image src="/security/s5.jpg" alt="" fill sizes="120px" className="object-cover" />
         </div>
       </div>
       <div className="absolute bottom-0 right-0 h-44 w-[8.5rem] rotate-[8deg]">
@@ -89,7 +89,7 @@ function BrowseArt() {
       </div>
       <div className="absolute bottom-0 left-1/2 z-10 h-44 w-[8.5rem] -translate-x-1/2">
         <div className={photo}>
-          <Image src="/house5.PNG" alt="" fill sizes="120px" className="object-cover" />
+          <Image src="/apartment/a4.jpg" alt="" fill sizes="120px" className="object-cover" />
         </div>
       </div>
     </div>
@@ -133,7 +133,7 @@ function TrackArt() {
     <div className="relative h-48 w-[15.5rem]">
       {/* upcoming booking, behind */}
       <div className="absolute bottom-0 left-0 h-44 w-[8.5rem] -rotate-[5deg] overflow-hidden rounded-[18px] border-[3px] border-white bg-sky-100">
-        <Image src="/bb.jpg" alt="" fill sizes="140px" className="object-cover" />
+        <Image src="/security/s5.jpg" alt="" fill sizes="140px" className="object-cover" />
         <span className="absolute left-2 top-2 rounded-full bg-white px-2.5 py-1 text-xs font-semibold leading-none text-[#0D121B]">
           Sat
         </span>

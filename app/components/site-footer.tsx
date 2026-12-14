@@ -61,12 +61,12 @@ const socials = [
 
 // photo row: tilt (deg) and a small vertical nudge (rem) for the wave
 const photos = [
-  { src: "/bb.jpg", tilt: -4, y: 0.75, show: "" },
-  { src: "/h.jpg", tilt: 3, y: 0, show: "" },
-  { src: "/c.jpg", tilt: -2, y: 0.75, show: "" },
-  { src: "/b.jpg", tilt: 4, y: 0, show: "max-sm:hidden" },
-  { src: "/kokopee/img-3.png", tilt: -3, y: 0.75, show: "max-lg:hidden" },
-  { src: "/kokopee/img-6.png", tilt: 2, y: 0, show: "max-lg:hidden" },
+  { src: "/security/s5.jpg", tilt: -4, y: 0.75, show: "" },
+  { src: "/apartment/a4.jpg", tilt: 3, y: 0, show: "" },
+  { src: "/cars/c1.jpg", tilt: -2, y: 0.75, show: "" },
+  { src: "/security/s8.jpg", tilt: 4, y: 0, show: "max-sm:hidden" },
+  { src: "/apartment/a8.jpg", tilt: -3, y: 0.75, show: "max-lg:hidden" },
+  { src: "/cars/c7.jpg", tilt: 2, y: 0, show: "max-lg:hidden" },
 ];
 
 /* die-cut sticker edge, same technique as the hero */
@@ -142,7 +142,7 @@ export default function SiteFooter({ year = 2026 }: SiteFooterProps) {
                 aria-label="JACS, back to top"
                 className="inline-block rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6CF0]"
               >
-                <Image src="/jacs-logo.png" alt="JACS" width={40} height={40} className="size-10 rounded-xl" />
+                <Image src="/" alt="JACS" width={40} height={40} className="size-10 rounded-xl" />
               </a>
               <p className="mt-5 max-w-sm text-[17px] leading-normal text-[#0D121B]/65">
                 Verified security, rides and stays, all in one place.
@@ -153,7 +153,7 @@ export default function SiteFooter({ year = 2026 }: SiteFooterProps) {
             <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:justify-items-end">
               {cols.map((c) => (
                 <nav key={c.title} aria-label={c.title} className="lg:min-w-[9rem]">
-                  <p className="text-sm font-semibold text-[#0D121B]/40">{c.title}</p>
+                  <p className="text-sm font-medium text-[#0D121B]/40">{c.title}</p>
                   <ul className="mt-3 space-y-0.5">
                     {c.links.map((l) => (
                       <li key={l.l}>
@@ -218,7 +218,7 @@ export default function SiteFooter({ year = 2026 }: SiteFooterProps) {
           </div>
         ))}
 
-        <Sticker src="/house2.png" tilt={3} className="h-48 w-[10%] xl:h-56" />
+        <Sticker src="/house.png" tilt={3} className="h-48 w-[10%] xl:h-56" />
       </div>
 
       {/* navy bar */}

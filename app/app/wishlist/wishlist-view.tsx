@@ -1,99 +1,73 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Heart, HeartOff } from "lucide-react";
+import { useMemo } from "react";
+import { Heart } from "lucide-react";
 import { Button } from "@/app/components/button"; // adjust to wherever your Button lives
+import { useWishlist } from "@/lib/wishlist";
 import EmptyState from "../empty-state";
-import StoryCard from "../story-card";
-import { kindMeta, type Kind, type Listing } from "../listings";
-import {HeartIcon} from "../heart";
-type Tab = "all" | Kind;
+import Rail from "../rail";
+import type { Listing } from "../listings";
+import { HeartIcon } from "../heart";
 
-export default function WishlistView({ initial }: { initial: Listing[] }) {
-  const [items, setItems] = useState(initial);
-  const [tab, setTab] = useState<Tab>("all");
+const dayFmt = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" });
 
-  const kinds = useMemo(() => (Object.keys(kindMeta) as Kind[]).filter((k) => items.some((l) => l.kind === k)), [items]);
-  const active: Tab = tab === "all" || kinds.includes(tab) ? tab : "all"; // a tab empties itself -> fall back to All
-  const shown = items.filter((l) => active === "all" || l.kind === active);
+/**
+ * Same rails as the home page (no discover bar). One rail per day you saved things:
+ * the rail title is the date, newest day first, and the newest save first inside each rail.
+ * The heart on a card removes it, and it disappears from its rail.
+ */
+export default function WishlistView({ all }: { all: Listing[] }) {
+  const { entries, ready } = useWishlist();
 
-  // TODO: also remove it on your server
-  const remove = (id: Listing["id"]) => setItems((all) => all.filter((l) => l.id !== id));
+  const groups = useMemo(() => {
+    const byId = new Map(all.map((l) => [String(l.id), l]));
+    const days = new Map<string, { label: string; items: Listing[] }>();
+    for (const e of [...entries].sort((a, b) => b.at - a.at)) {
+      const listing = byId.get(e.id);
+      if (!listing) continue;
+      const d = new Date(e.at);
+      const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+      const g = days.get(key) ?? { label: dayFmt.format(d), items: [] };
+      g.items.push(listing);
+      days.set(key, g);
+    }
+    return Array.from(days.entries()).map(([key, g]) => ({ key, ...g }));
+  }, [all, entries]);
 
-  const tabs: { key: Tab; label: string; count: number }[] = [
-    { key: "all", label: "All", count: items.length },
-    ...kinds.map((k) => ({ key: k as Tab, label: kindMeta[k].plural, count: items.filter((l) => l.kind === k).length })),
-  ];
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
 
   return (
     <div className="pt-1 lg:pt-4">
-      <header className="flex flex-col gap-6 pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+      <header className="flex items-center justify-between gap-4 pb-8 lg:pb-10">
         <div className="min-w-0 max-w-[40rem]">
           <h1 className="text-balance text-[30px] font-bold leading-[1.05] tracking-[-0.05em] lg:text-4xl lg:leading-[1.02] xl:text-[3rem]">
             Your wishlist<span className="text-[#0A6CF0]">.</span>
           </h1>
           <p className="mt-3 max-w-md text-[15px] leading-snug text-[#0D121B]/60 lg:mt-4 lg:text-base xl:text-lg">
-            The bouncers, cars and apartments you saved for later, all in one place.
+            {ready && total
+              ? `${total} saved ${total === 1 ? "listing" : "listings"}, grouped by the day you saved them.`
+              : "The bouncers, cars and apartments you saved for later."}
           </p>
         </div>
 
-        <div className="w-full shrink-0 rounded-[20px] bg-[#0D121B] p-4 ring-1 ring-white/10 lg:mr-4 lg:w-[22rem] xl:mr-8">
-          <div className="flex items-center gap-3">
-            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#C8F54A] text-[#0D121B]" aria-hidden="true">
-              <Heart className="size-5" strokeWidth={2.2} fill="currentColor" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-base font-semibold tracking-[-0.02em] text-white">
-                {items.length} saved {items.length === 1 ? "listing" : "listings"}
-              </p>
-              <p className="text-[13px] text-white/60">{items.length ? "Ready when you are." : "Tap the heart on any listing."}</p>
-            </div>
-          </div>
-          <div className="mt-4 flex justify-end">
-            <Button href="/app" size="sm">
-              Keep exploring
-            </Button>
-          </div>
+        {/* a big tilted heart, top right (decoration only) */}
+        <div className="pointer-events-none relative mr-1 shrink-0 select-none lg:mr-6 xl:mr-10" aria-hidden="true">
+          <HeartIcon className="absolute -left-5 top-3 size-16 -rotate-[18deg]  sm:size-20 lg:-left-8 lg:top-6 lg:size-24" />
+          <HeartIcon
+            className="relative size-24 rotate-[14deg]  drop-shadow-[0_2px_4px_rgba(13,18,27,0.2)] sm:size-32 lg:size-40 xl:size-48"
+            
+          />
         </div>
       </header>
 
-      {[].length ? (
-        <>
-          <div className="rounded-[20px] bg-white p-1.5 ring-1 ring-[#0D121B]/10" role="tablist" aria-label="Service">
-            <div className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {tabs.map((t) => {
-                const on = active === t.key;
-                return (
-                  <button
-                    key={t.key}
-                    role="tab"
-                    aria-selected={on}
-                    onClick={() => setTab(t.key)}
-                    className={`flex shrink-0 items-center justify-center gap-2 rounded-[14px] px-4 py-3 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#0A6CF0] sm:flex-1 ${
-                      on ? "bg-[#0D121B] text-white" : "text-[#0D121B]/65 hover:bg-[#F1F6FD] hover:text-[#0D121B]"
-                    }`}
-                  >
-                    {t.label}
-                    <span className={`rounded-full px-1.5 text-xs ${on ? "bg-white/15 text-white" : "bg-[#F1F6FD] text-[#0D121B]/55"}`}>{t.count}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {shown.map((l, i) => (
-              <li key={l.id} className="flex flex-col gap-2">
-                <StoryCard item={l} priority={i < 5} />
-                <Button variant="outline" size="sm" leftIcon={<HeartOff aria-hidden="true" />} onClick={() => remove(l.id)} aria-label={`Remove ${l.title} from wishlist`}>
-                  Remove
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </>
+      {!ready ? null : groups.length ? (
+        <div className="space-y-10">
+          {groups.map((g) => (
+            <Rail key={g.key} title={`Added on ${g.label}`} items={g.items} />
+          ))}
+        </div>
       ) : (
-        <EmptyState icon={HeartIcon} title="Your wishlist is empty" text="Tap the heart on any bouncer, car or apartment to save it here and come back to it later.">
+        <EmptyState icon={Heart} title="Your wishlist is empty" text="Tap the heart on any bouncer, car or apartment to save it here and come back to it later.">
           <Button href="/app">Start exploring</Button>
         </EmptyState>
       )}

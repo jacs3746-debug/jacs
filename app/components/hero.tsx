@@ -59,14 +59,14 @@ const skyline = [
 // (three sizes: 64 / 72 / 80px on lg, 80 / 96 / 112px on xl)
 type Circle = { src: string; alt: string; pos: string };
 const circles: Circle[] = [
-  { src: "/bb.jpg", alt: "Bouncer", pos: "left-[4%] top-[24%] size-20 xl:size-28" },
-  { src: "/kokopee/img-3.png", alt: "Apartment", pos: "left-[16%] top-[9%] size-16 xl:size-20" },
-  { src: "/c.jpg", alt: "Car", pos: "left-[2%] top-[58%] size-[4.5rem] xl:size-24" },
-  { src: "/h.jpg", alt: "House", pos: "left-[14%] bottom-[10%] size-20 xl:size-28" },
-  { src: "/kokopee/img-6.png", alt: "Car", pos: "right-[4%] top-[22%] size-20 xl:size-28" },
-  { src: "/b.jpg", alt: "Bouncer", pos: "right-[16%] top-[9%] size-16 xl:size-20" },
-  { src: "/kokopee/img-9.webp", alt: "Apartment", pos: "right-[2%] top-[56%] size-[4.5rem] xl:size-24" },
-  { src: "/kokopee/img-1.png", alt: "Bouncer", pos: "right-[13%] bottom-[10%] size-20 xl:size-28" },
+  { src: "/security/s2.jpg", alt: "Bouncer", pos: "left-[4%] top-[24%] size-20 xl:size-28" },
+  { src: "/apartment/a1.jpg", alt: "Apartment", pos: "left-[16%] top-[9%] size-16 xl:size-20" },
+  { src: "/cars/c1.jpg", alt: "Car", pos: "left-[2%] top-[58%] size-[4.5rem] xl:size-24" },
+  { src: "/apartment/a2.jpg", alt: "House", pos: "left-[14%] bottom-[10%] size-20 xl:size-28" },
+  { src: "/cars/c10.jpg", alt: "Car", pos: "right-[4%] top-[22%] size-20 xl:size-28" },
+  { src: "/security/s3.jpg", alt: "Bouncer", pos: "right-[16%] top-[9%] size-16 xl:size-20" },
+  { src: "/apartment/a9.jpg", alt: "Apartment", pos: "right-[2%] top-[56%] size-[4.5rem] xl:size-24" },
+  { src: "/security/s7.jpg", alt: "Bouncer", pos: "right-[13%] bottom-[10%] size-20 xl:size-28" },
 ];
 
 // An even white die-cut edge for the cut-outs.

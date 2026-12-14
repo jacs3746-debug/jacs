@@ -33,10 +33,10 @@ import { Button } from "./button";
 
 const edge = (c: string) =>
   [
-    `drop-shadow(4px 0 0 ${c})`,
-    `drop-shadow(-4px 0 0 ${c})`,
-    `drop-shadow(0 4px 0 ${c})`,
-    `drop-shadow(0 -4px 0 ${c})`,
+    `drop-shadow(2px 0 0 ${c})`,
+    `drop-shadow(-2px 0 0 ${c})`,
+    `drop-shadow(0 2px 0 ${c})`,
+    `drop-shadow(0 -2px 0 ${c})`,
   ].join(" ");
 
 const headline = [
@@ -216,7 +216,7 @@ export default function FinalCta() {
       {/* stickers: big screens, standing on the footer line */}
       <div className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-full max-w-[1400px] -translate-x-1/2 xl:block">
         <Sticker
-          src="/bouncer.png"
+          src="/bouncer0.png"
           alt="Bouncer with arms crossed"
           pos="bottom-0 left-[3%] h-[16.5rem] w-[20.5rem]"
           tilt={-4}
@@ -229,6 +229,7 @@ export default function FinalCta() {
           alt="House"
           pos="right-[2%] top-[12%] h-[6.5rem] w-[10.5rem]"
           tilt={5}
+          // size={300}
           hoverClass={hover === "browse" ? "-translate-y-3 rotate-3" : ""}
           floatSec={8}
           floatDelay={-2}
@@ -317,25 +318,25 @@ export default function FinalCta() {
         </ul>
 
         {/* stickers for phones and tablets */}
-        <div className="pointer-events-none mx-auto mt-10 flex h-60 max-w-xs items-end justify-center -space-x-4 xl:hidden">
-          {[
-            // { src: "/bouncers.png", alt: "Bouncer", box: "h-[95%] w-[26%]", tilt: -5 },
-            // { src: "/house1.png", alt: "House", box: "z-10 h-[70%] w-[42%]", tilt: 2 },
-            { src: "/bouncers2.png", alt: "Car", box: "h-[90%] w-[90%]", tilt: -5 },
-          ].map((s) => (
-            <div key={s.src} className={`relative ${s.box}`} style={{ transform: `rotate(${s.tilt}deg)` }}>
-              <Image
-                src={s.src}
-                alt={s.alt}
-                fill
-                quality={100}
-                sizes="140px"
-                className="select-none object-contain object-bottom"
-                style={{ filter: edge("#FFFFFF") }}
-              />
-            </div>
-          ))}
-        </div>
+<div className="pointer-events-none mx-auto mt-10 flex h-60 max-w-xs items-end justify-center -space-x-5 xl:hidden">
+  {[
+    { src: "/bouncer0.png", alt: "Bouncer", box: "h-[95%] w-[30%]", tilt: -5 },
+    { src: "/house4.png", alt: "House", box: "z-10 h-[72%] w-[40%]", tilt: 2 },
+    { src: "/car5.png", alt: "Car", box: "h-[52%] w-[44%]", tilt: -5 },
+  ].map((s) => (
+    <div key={s.src} className={`relative shrink-0 ${s.box}`} style={{ transform: `rotate(${s.tilt}deg)` }}>
+      <Image
+        src={s.src}
+        alt={s.alt}
+        fill
+        quality={100}
+        sizes="140px"
+        className="select-none object-contain object-bottom"
+        style={{ filter: edge("#FFFFFF") }}
+      />
+    </div>
+  ))}
+</div>
       </div>
 
       <style>{`

@@ -162,17 +162,17 @@ function AskCard({ className = "" }: { className?: string }) {
         style={{ transform: "rotate(4deg)", transformOrigin: "50% 100%" }}
       >
         <Image
-          src="/bouncer.png"
+          src="/care-line.png"
           alt=""
           fill
           quality={100}
-          sizes="140px"
+          sizes="340px"
           className="select-none object-contain object-bottom"
           style={{ filter: "url(#faq-edge)" }}
         />
       </div>
 
-      <span className="relative inline-flex rounded-full bg-[#C8F54A] px-3.5 py-2 text-sm font-semibold leading-none text-[#0D121B]">
+      <span className="relative inline-flex rounded-full bg-[#C8F54A] px-3.5 py-2 text-sm font-medium leading-none text-[#0D121B]">
         Abuja support team
       </span>
       <p className="relative mt-4 pr-24 text-[28px] font-semibold leading-[1.05] tracking-[-0.045em] sm:pr-28 sm:text-[32px]">
