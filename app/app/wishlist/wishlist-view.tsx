@@ -63,7 +63,7 @@ export default function WishlistView({ all }: { all: Listing[] }) {
       {!ready ? null : groups.length ? (
         <div className="space-y-10">
           {groups.map((g) => (
-            <Rail key={g.key} title={`Added on ${g.label}`} items={g.items} />
+            <Rail key={g.key} title={`${g.label}`} items={g.items} />
           ))}
         </div>
       ) : (
