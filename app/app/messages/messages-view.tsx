@@ -5,6 +5,7 @@ import { CheckCheck, ChevronLeft, MessagesSquare, Search, Send } from "lucide-re
 import { Button } from "@/app/components/button"; // adjust to wherever your Button lives
 import EmptyState from "../empty-state";
 import type { Convo, Msg } from "./messages-data";
+import { ChatIcon } from "../chat";
 
 /* Borderless: panels float on soft shadows, rows are separated by space, and the chat bubbles use the bubble
    recipe: 16px radius, 6px 10px padding, no border, and a 1px / 0.5px blur shadow at 10%. */
@@ -47,7 +48,7 @@ function Bubble({ m, first }: { m: Msg; first: boolean }) {
   const mine = m.from === "me";
   return (
     <div className={`flex ${mine ? "justify-end" : "justify-start"} ${first ? "mt-3" : "mt-1"}`}>
-      <div className={`flex max-w-[82%] flex-col rounded-2xl px-2.5 py-1.5 text-[#0D121B] ${bubbleShadow} ${mine ? "bg-[#C8F54A]" : "bg-white"}`}>
+      <div className={`flex max-w-[82%] ${mine ? " rounded-br-none" : "rounded-bl-none"} flex-col rounded-2xl px-2.5 py-1.5 text-[#0D121B] ${bubbleShadow} ${mine ? "bg-[#C8F54A]" : "bg-white"}`}>
         <p className="whitespace-pre-wrap break-words text-[14px] leading-[1.35]">{m.text}</p>
         <span className="mt-0.5 self-end text-[10px] leading-none text-[#0D121B]/45">{parseTime(m.time).clock}</span>
       </div>
@@ -103,16 +104,29 @@ export default function MessagesView({ initial }: { initial: Convo[] }) {
   };
 
   return (
-    <div className="pt-1 lg:pt-4">
+    <div className="pt-1">
       {/* on phones the title steps aside while a chat is open, so the chat gets the whole screen */}
-      <header className={`pb-6 ${mobileOpen ? "hidden lg:block" : ""}`}>
-        <h1 className="text-balance text-[30px] font-bold leading-[1.05] tracking-[-0.05em] lg:text-4xl lg:leading-[1.02] xl:text-[3rem]">
-          Messages<span className="text-[#0A6CF0]">.</span>
-        </h1>
-        <p className="mt-3 max-w-md text-[15px] leading-snug text-[#0D121B]/60 lg:mt-4 lg:text-base xl:text-lg">
-          {totalUnread ? `${totalUnread} unread from your partner agencies.` : "Chat with the partner agencies you book from."}
-        </p>
-      </header>
+      
+        <header className="flex items-start justify-between gap-4 pb-8 lg:pb-10">
+              <div className="min-w-0 max-w-[40rem]">
+                <h1 className="text-balance text-[30px] font-bold leading-[1.05] tracking-[-0.05em] lg:text-4xl lg:leading-[1.02] xl:text-[3rem]">
+                  Chats<span className="text-[#0A6CF0]">.</span>
+                </h1>
+                <p className="mt-3 max-w-md text-[15px] leading-snug text-[#0D121B]/60 lg:mt-4 lg:text-base xl:text-lg">
+                  {totalUnread ? `${totalUnread} unread from your partner agencies.` : "Chat with the partner agencies you book from."}
+                </p>
+              </div>
+      
+              {/* a big tilted heart, top right (decoration only) */}
+              <div className="pointer-events-none relative mr-1 shrink-0 select-none lg:mr-6 xl:mr-10" aria-hidden="true">
+                <ChatIcon className="absolute -left-5 top-3 size-16 -rotate-[18deg]  sm:size-20 lg:-left-8 lg:top-6 lg:size-24 ki-on" />
+                <ChatIcon
+                className={`relative size-24 rotate-[14deg]  drop-shadow-[0_2px_4px_rgba(13,18,27,0.2)] sm:size-32 lg:size-40 xl:size-48 ki-on`} hue={255}
+                  
+                  
+                />
+              </div>
+            </header>
 
       {convos.length && active ? (
         <div

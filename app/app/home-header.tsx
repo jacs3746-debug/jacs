@@ -184,9 +184,9 @@ export default function HomeHeader() {
       ) : null}
 
       {/* phones: the search pill and the service chips stay pinned together at the top. Kept slim with tight padding. */}
-      <div className="sticky top-0 z-30 -mx-3 bg-[#F1F6FD]/95 px-3 pb-1.5 pt-1.5 backdrop-blur sm:-mx-8 sm:px-8 lg:hidden">
+      <div className="sticky  top-0 z-30 -mx-3 bg-[#F1F6FD]/95 px-3 pb-1.5 pt-1.5 backdrop-blur sm:-mx-8 sm:px-8 lg:hidden">
         {/* search pill: a touch shorter than before (44px). Change h-11 below to taste. */}
-        <div className="[&_button]:!h-11 [&_a]:!h-11">
+        <div className="[&_button]:!h-11 [&_a]:!h-11 flex justify-center">
           <MobileSearchPill value={search} onOpen={() => setOpenM(true)} />
         </div>
         {/* chips: back to their own original size */}

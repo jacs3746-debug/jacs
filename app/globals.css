@@ -53,11 +53,11 @@ p, p>span , li  ,.btn-content, .span-content {
 }
 @font-face {
   font-family: 'poppins-bold2';
-  src:url(../public/Geist-SemiBold.ttf  ); 
+  src:url(../public/HedvigLettersSans-Regular.ttf   ); 
 }
 @font-face {
   font-family: 'helevitica-bold';
-  src:url(../public/Aptos-Display.ttf  ); 
+  src:url(../public/HedvigLettersSans-Regular.ttf  ); 
 }
 .font-bold {
   font-family: 'poppins-bold' !important;

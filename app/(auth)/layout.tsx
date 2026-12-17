@@ -13,7 +13,29 @@ function Logo({ dark = false }: { dark?: boolean }) {
     
     
     " aria-label="JACS home">
-      <span className="grid bg-[#C8F54A] text-[#0D121B] bg-[image:linear-gradient(rgba(255,255,255,0.28),rgba(255,255,255,0)_60%,rgba(0,0,0,0.04))] shadow-[0_1px_3px_rgba(13,18,27,0.25),inset_0_1px_0_rgba(255,255,255,0.55),inset_0_0_0_1px_rgba(13,18,27,0.12)]  size-8 place-items-center rounded-lg bg-[#C8F54A] text-lg font-extrabold text-[#0D121B]">J</span>
+      <a
+  href="#hero"
+  aria-label="JACS, back to top"
+  className={
+    "relative inline-flex size-8 shrink-0 select-none items-center justify-center overflow-hidden rounded-xl bg-[#0D121B] " +
+    "shadow-[0_1px_3px_rgba(13,18,27,0.35),0_4px_10px_rgba(13,18,27,0.18)] " +
+    "transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] " +
+    "hover:-translate-y-0.5 hover:shadow-[0_3px_8px_rgba(13,18,27,0.35),0_8px_16px_rgba(13,18,27,0.2)] " +
+    "active:translate-y-0 active:scale-[0.98] " +
+    "after:pointer-events-none after:absolute after:inset-0 after:rounded-xl " +
+    "after:bg-[linear-gradient(rgba(255,255,255,0.14),rgba(255,255,255,0)_55%,rgba(0,0,0,0.12))] " +
+    "after:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_0_0_1px_rgba(255,255,255,0.12)] " +
+    "outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A6CF0]"
+  }
+>
+  <Image
+    src="/logo.png"
+    alt="JACS"
+    width={40}
+    height={40}
+    className="size-full object-cover"
+  />
+</a>
       <span className={`text-2xl font-bold tracking-[-0.05em] ${dark ? "text-[#0D121B]" : "text-white"}`}>Jacs</span>
     </Link>
   );

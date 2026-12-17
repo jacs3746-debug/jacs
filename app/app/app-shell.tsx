@@ -48,7 +48,7 @@ const nav: NavItem[] = [
     icon: (a) => <HeartIcon className={`size-[28] ${a ? "ki-on" : ""}`} hue={255} /> 
   },
   { 
-    label: "Messages", 
+    label: "Chats", 
     href: "/app/messages", 
     badge: 12,
     icon: (a) => <ChatIcon className={`size-[28] ${a ? "ki-on" : ""}`} hue={255} /> 

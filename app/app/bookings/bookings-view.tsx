@@ -126,9 +126,9 @@ export default function BookingsView({ initial }: { initial: Booking[] }) {
   };
 
   return (
-    <div className="pt-1 lg:pt-4">
+    <div className="pt-1">
       {/* hero: same type as the home header, with a navy "next up" card standing at the right */}
-      <header className="flex flex-col gap-6 pb-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+      <header className="flex flex-col gap-6 pb-6 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
         <div className="min-w-0 max-w-[40rem]">
           <h1 className="text-balance text-[30px] font-bold leading-[1.05] tracking-[-0.05em] lg:text-4xl lg:leading-[1.02] xl:text-[3rem]">
             Your bookings<span className="text-[#0A6CF0]">.</span>

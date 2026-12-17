@@ -37,8 +37,8 @@ export default function WishlistView({ all }: { all: Listing[] }) {
   const total = groups.reduce((n, g) => n + g.items.length, 0);
 
   return (
-    <div className="pt-1 lg:pt-4">
-      <header className="flex items-center justify-between gap-4 pb-8 lg:pb-10">
+    <div className="pt-1 ">
+      <header className="flex items-start justify-between gap-4 pb-8 lg:pb-10">
         <div className="min-w-0 max-w-[40rem]">
           <h1 className="text-balance text-[30px] font-bold leading-[1.05] tracking-[-0.05em] lg:text-4xl lg:leading-[1.02] xl:text-[3rem]">
             Your wishlist<span className="text-[#0A6CF0]">.</span>
@@ -52,9 +52,9 @@ export default function WishlistView({ all }: { all: Listing[] }) {
 
         {/* a big tilted heart, top right (decoration only) */}
         <div className="pointer-events-none relative mr-1 shrink-0 select-none lg:mr-6 xl:mr-10" aria-hidden="true">
-          <HeartIcon className="absolute -left-5 top-3 size-16 -rotate-[18deg]  sm:size-20 lg:-left-8 lg:top-6 lg:size-24" />
+          <HeartIcon className="absolute -left-5 top-3 size-16 -rotate-[18deg]  sm:size-20 lg:-left-8 lg:top-6 lg:size-24 ki-on" />
           <HeartIcon
-            className="relative size-24 rotate-[14deg]  drop-shadow-[0_2px_4px_rgba(13,18,27,0.2)] sm:size-32 lg:size-40 xl:size-48"
+            className="relative size-24 rotate-[14deg]  drop-shadow-[0_2px_4px_rgba(13,18,27,0.2)] sm:size-32 lg:size-40 xl:size-48 ki-on"
             
           />
         </div>
