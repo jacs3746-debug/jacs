@@ -62,7 +62,7 @@ export default function Rail({ title, href, items }: { title: string; href?: str
     <section aria-label={title}>
       <div className="mb-4 flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
-          <h2 className="truncate text-xl font-semibold tracking-[-0.02em] sm:text-[22px]">{title}</h2>
+          <h2 className="truncate text-xl font-medium tracking-[-0.02em] sm:text-[22px]">{title}</h2>
           {href ? (
             <Button href={href} variant="outline" size="sm" aria-label={`See all: ${title}`} className={`!size-8 !rounded-full !px-0 !gap-0 [&_svg]:!size-4 ${lightBtn}`}>
               <ArrowRight strokeWidth={2} aria-hidden="true" />
